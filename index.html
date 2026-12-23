@@ -64,7 +64,7 @@
      passandoci sopra col mouse o col dito (primo tocco la mostra,
      secondo tocco apre la sezione). Per tornare indietro: rimettere
      le scritte sempre visibili nei link. */
-  .hero nav{display:grid;grid-template-columns:repeat(6,1fr);position:relative;z-index:3;padding-top:14px}
+  .hero nav{display:grid;grid-template-columns:repeat(7,1fr);position:relative;z-index:3;padding-top:14px}
   .hero nav a{
     position:relative;display:grid;place-items:center;min-height:58px;padding:8px 2px;
     color:#fff;text-decoration:none;border-radius:14px;
@@ -88,6 +88,7 @@
   }
   .hero nav a:first-child .nav-label{left:0;transform:translate(0,-4px)}
   .hero nav a:last-child .nav-label{left:auto;right:0;transform:translate(0,-4px)}
+  .hero nav a:nth-last-child(2) .nav-label{left:auto;right:-14px;transform:translate(0,-4px)}
   .hero nav a:hover svg,.hero nav a:focus-visible svg,.hero nav a.is-revealed svg{
     stroke:#ffdf9e;transform:translateY(-2px) scale(1.08);
   }
@@ -95,6 +96,7 @@
     opacity:1;transform:translate(-50%,0);
   }
   .hero nav a:first-child:hover .nav-label,.hero nav a:first-child:focus-visible .nav-label,.hero nav a:first-child.is-revealed .nav-label,
+  .hero nav a:nth-last-child(2):hover .nav-label,.hero nav a:nth-last-child(2):focus-visible .nav-label,.hero nav a:nth-last-child(2).is-revealed .nav-label,
   .hero nav a:last-child:hover .nav-label,.hero nav a:last-child:focus-visible .nav-label,.hero nav a:last-child.is-revealed .nav-label{
     transform:translate(0,0);
   }
@@ -435,6 +437,40 @@
   .solargrafia-cover img{aspect-ratio:1/1}
   .superluna-cover img{aspect-ratio:800/548}
   .gaia-cover img{aspect-ratio:3/2}
+  /* Pillole di fotografia: copertine con le foto del blog */
+  .foto-diaframma-cover img{aspect-ratio:4/5;object-position:60% 36%}
+  .foto-tempi-cover img{aspect-ratio:4/5;object-position:center 40%}
+  .foto-iso-cover img{aspect-ratio:4/5;object-position:center 46%}
+  .foto-reflex-cover img{aspect-ratio:8/7}
+  .foto-bianconero-cover img{aspect-ratio:3/2}
+  .foto-software-cover img{aspect-ratio:4/5}
+  .foto-rugiada-cover img{aspect-ratio:4/5;object-position:center 30%}
+  .foto-lunga-esposizione-cover img{aspect-ratio:3/2;object-position:center 58%}
+  .foto-macro-cover img{aspect-ratio:4/5;object-position:center 26%}
+
+  /* Decima pillola: i generi fotografici come lista della spesa,
+     ogni voce linkabile alla sua sottopagina */
+  .foto-generi-cover img{aspect-ratio:3/2}
+  .generi-lista{list-style:none;margin:22px 0;padding:10px 18px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:1fr 1fr;column-gap:34px}
+  .generi-lista li{border-bottom:1px dashed var(--line)}
+  .generi-lista li:nth-last-child(-n+2){border-bottom:0}
+  .generi-lista a{display:flex;align-items:baseline;gap:10px;min-height:52px;padding:10px 2px;color:var(--ink);text-decoration:none}
+  .generi-lista a::before{content:"";flex:0 0 auto;width:15px;height:15px;align-self:center;border:2px solid var(--gold);border-radius:4px;background:var(--surface)}
+  .generi-nome{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:1.35rem;line-height:1.15}
+  .generi-gloss{color:var(--muted);font-size:.94rem;line-height:1.35}
+  .generi-freccia{margin-left:auto;color:var(--gold);font-weight:800}
+  .generi-lista a:hover .generi-nome,.generi-lista a:focus-visible .generi-nome{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+  .generi-lista a:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+  .generi-consigli{margin:0 0 14px;padding-left:22px}
+  .generi-consigli li{margin:0 0 8px}
+  .generi-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+  .generi-nav .back-link{margin-bottom:0}
+  @media (max-width:640px){
+    .generi-lista{grid-template-columns:1fr;padding:6px 14px}
+    .generi-lista li:nth-last-child(2){border-bottom:1px dashed var(--line)}
+    .generi-gloss{display:none}
+    .generi-lista a{min-height:50px}
+  }
   /* Undicesima pillola: scheda stenopeica con la reflex, con le
      righe vuote per segnare le prove */
   .scheda-prove td{height:48px}
@@ -695,6 +731,10 @@
     <a href="#pillole-astronomia" aria-label="Pillole di astronomia">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><ellipse cx="12" cy="12" rx="9.5" ry="3.4" transform="rotate(-18 12 12)"/></svg>
       <span class="nav-label" aria-hidden="true">Pillole di astronomia</span>
+    </a>
+    <a href="#pillole-fotografia" aria-label="Pillole di fotografia">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.8"/><path d="M15.6 12 18.7 17.4M13.8 15.1 10.7 20.5M10.2 15.1H4M8.4 12 5.3 6.6M10.2 8.9l3.1-5.4M13.8 8.9H20"/></svg>
+      <span class="nav-label" aria-hidden="true">Pillole di fotografia</span>
     </a>
   </nav>
   <div class="wrap hero-inner">
@@ -10021,6 +10061,1036 @@
   </div>
 </main>
 
+<main class="recipe-page" id="pagina-pillole-fotografia" hidden aria-labelledby="titolo-pillole-fotografia">
+  <div class="wrap">
+    <a class="back-link" href="#inizio">← Torna alla home</a>
+    <div class="recipe-page-head">
+      <p class="date">Fotografia · Dieci pillole da aprire</p>
+      <h2 id="titolo-pillole-fotografia" tabindex="-1">Pillole di fotografia</h2>
+      <p>Consigli e trucchi di fotografia, una pillola alla volta: le cose che ho imparato sul campo, tra libellule all’alba, mare in lunga esposizione e primi piani macro. Ogni pillola si apre e si richiude da sola, come quelle di astronomia. L’ultima è la lista della spesa dei generi fotografici: venti voci, ognuna spiegata nella sua sottopagina.</p>
+    </div>
+    <article class="article">
+      <div class="article-body">
+        <section class="pillola" aria-labelledby="titolo-pillola-foto-diaframma">
+        <p class="pillola-num">Prima pillola 💊</p>
+        <h3 class="pillola-title" id="titolo-pillola-foto-diaframma">Il diaframma e la profondità di campo</h3>
+        <figure class="link-cover foto-diaframma-cover">
+          <img src="assets/gonepteryx-cleopatra.jpg" alt="Una farfalla Gonepteryx cleopatra appesa a un bocciolo di papavero, ali gialle e venature in primo piano su uno sfondo verde tutto sfocato" width="480" height="732" loading="lazy">
+        </figure>
+        <p class="credit">In copertina: <em>Gonepteryx cleopatra</em> appesa al bocciolo di papavero, con lo sfondo sciolto dalla poca profondità di campo. Tocca la copertina per ingrandirla.</p>
+
+        <p class="pillola-btn-row"><button type="button" class="pillola-btn" id="pillola-foto-diaframma-btn" data-pillola-action="toggle" data-open-label="Apri la pillola sul diaframma: che cos’è, come cambia la profondità di campo e gli esempi pratici da f/1.8 a f/11" data-close-label="Chiudi la pillola sul diaframma e torna alla copertina" aria-expanded="false" aria-controls="pillola-foto-diaframma-pannello" aria-label="Apri la pillola sul diaframma: che cos’è, come cambia la profondità di campo e gli esempi pratici da f/1.8 a f/11">Apri la pillola</button></p>
+
+        <div class="pillola-panel" id="pillola-foto-diaframma-pannello" hidden>
+        <p class="pillola-intro">Il diaframma è la <strong>finestra dentro l’obiettivo</strong>: un anello di lamelle che si apre e si chiude per far passare più o meno luce. Ma la sua magia non è solo la luce: è lui a decidere <strong>quanta parte della scena sta a fuoco</strong>, dal soggetto in primo piano allo sfondo lontano. Questa «fetta a fuoco» si chiama <strong>profondità di campo</strong>, ed è una delle cose che distinguono una foto pensata da una foto scattata e basta.</p>
+
+        <h4 class="storia">Il numero f, al contrario di come sembra</h4>
+        <p>Il diaframma si misura con il numero f, e funziona al rovescio: <strong>numero piccolo, finestra grande</strong>. A f/1.8 il diaframma è spalancato, entra tanta luce e la fetta a fuoco è sottilissima. A f/11 la finestra è un forellino, entra poca luce e la fetta a fuoco diventa spessa: quasi tutto nitido, dal primo piano all’orizzonte. Ogni «stop» — f/2, f/2.8, f/4, f/5.6, f/8, f/11 — dimezza la luce che passa.</p>
+        <table class="confronto">
+          <caption>Diaframma e profondità di campo, in pratica</caption>
+          <thead>
+            <tr><th scope="col">Diaframma</th><th scope="col">Cosa succede</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">f/1.8 – f/2.8</th><td data-label="Cosa succede">Sfondo sciolto e cremoso: ritratti e macro, il soggetto si stacca da tutto il resto</td></tr>
+            <tr><th scope="row">f/4 – f/5.6</th><td data-label="Cosa succede">Il soggetto è tutto a fuoco, lo sfondo ancora morbido: la zona di mezzo, buona per quasi tutto</td></tr>
+            <tr><th scope="row">f/8 – f/11</th><td data-label="Cosa succede">Tutto a fuoco dal primo piano all’infinito: paesaggi, architettura, gruppi</td></tr>
+            <tr><th scope="row">f/16 e oltre</th><td data-label="Cosa succede">Ancora più profondità, ma la foto perde un po’ di nitidezza fine: da usare solo se serve davvero</td></tr>
+          </tbody>
+        </table>
+
+        <h4 class="storia">Le tre cose che comandano la profondità di campo</h4>
+        <p><span class="film-label">1 · Il diaframma</span><br>È il comando principale: apri e la fetta a fuoco si assottiglia, chiudi e si ispessisce. È la scelta che fai tu, con la rotella della macchina.</p>
+        <p><span class="film-label">2 · La distanza dal soggetto</span><br>Più sei vicino, più la fetta a fuoco è sottile. In macro, a pochi centimetri da una farfalla, la profondità si misura in millimetri anche chiudendo il diaframma: ecco perché in macro l’occhio a fuoco è tutto, come racconta la nona pillola. Da lontano, invece, quasi tutto resta nitido anche a diaframma aperto.</p>
+        <p><span class="film-label">3 · La focale dell’obiettivo</span><br>A parità di distanza, un teleobiettivo schiaccia la fetta a fuoco e scioglie lo sfondo; un grandangolo la allarga e tiene tutto nitido. È anche per questo che i ritratti si fanno con focali lunghe e i paesaggi con focali corte.</p>
+
+        <h4 class="storia">Con la mia attrezzatura</h4>
+        <p>Nessuno dei miei obiettivi arriva a f/1.8 — il più luminoso è il <strong>Samyang 14mm f/2.8</strong>, ma è un grandangolo estremo: a f/2.8, da vicino, lo sfondo si ammorbidisce, però la sua vocazione è il paesaggio, dove a f/8–f/11 è tutto a fuoco dal primo sasso all’orizzonte. Lo stesso vale per il <strong>Canon EF 17-40mm f/4L</strong>: chiuso a f/8 è la macchina dei paesaggi.</p>
+        <p>Per lo sfondo sciolto uso le focali lunghe: il <strong>Canon EF 70-200mm f/4L IS</strong> a 200mm e f/4 stacca il soggetto dallo sfondo quasi come un obiettivo più luminoso, perché è la focale a fare il lavoro. Il <strong>Canon EF 300mm f/4L IS</strong> fa lo stesso con i soggetti lontani: animale nitido, fondo diventato una tinta.</p>
+        <p>Il caso estremo è il <strong>Sigma macro 180mm f/3.5</strong>: da vicino la fetta a fuoco è di pochi millimetri, e spesso chiudo a f/8 o f/11 non per il paesaggio, ma per far entrare a fuoco almeno l’occhio e le ali insieme. E conta anche la macchina: sulla <strong>Canon EOS 5D Mark II</strong>, con il sensore grande, a parità di inquadratura lo sfondo si scioglie più che sulla <strong>EOS 30D</strong>, che ha il sensore più piccolo.</p>
+
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p>Vuoi lo sfondo sciolto? <strong>Apri il diaframma, avvicinati, usa una focale lunga.</strong> Vuoi tutto a fuoco? <strong>Chiudi a f/8–f/11 e allontanati.</strong> Il diaframma non è solo un rubinetto della luce: è il pennello con cui decidi cosa lo sguardo deve guardare.</p>
+
+        <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-foto-diaframma-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-foto-diaframma-pannello" aria-label="Chiudi la pillola sul diaframma e torna alla sua copertina">Chiudi la pillola</button></p>
+        </div>
+        </section>
+
+        <section class="pillola" aria-labelledby="titolo-pillola-foto-tempi">
+        <p class="pillola-num">Seconda pillola 💊</p>
+        <h3 class="pillola-title" id="titolo-pillola-foto-tempi">I tempi di scatto: congelare o far scorrere</h3>
+        <figure class="link-cover foto-tempi-cover">
+          <img src="assets/skye-elgol-mare-mosso.jpg" alt="A Elgol, sull’isola di Skye, le onde si infrangono tra scogli neri coperti di alghe gialle, con le montagne dei Cuillin sotto un cielo tempestoso" width="533" height="800" loading="lazy">
+        </figure>
+        <p class="credit">In copertina: il mare mosso di Elgol, sull’isola di Skye, con le onde fermate dal tempo di scatto. Tocca la copertina per ingrandirla.</p>
+
+        <p class="pillola-btn-row"><button type="button" class="pillola-btn" id="pillola-foto-tempi-btn" data-pillola-action="toggle" data-open-label="Apri la pillola sui tempi di scatto: tempi veloci per congelare il movimento, tempi lenti per mosso e scie, e la regola 1/focale" data-close-label="Chiudi la pillola sui tempi di scatto e torna alla copertina" aria-expanded="false" aria-controls="pillola-foto-tempi-pannello" aria-label="Apri la pillola sui tempi di scatto: tempi veloci per congelare il movimento, tempi lenti per mosso e scie, e la regola 1/focale">Apri la pillola</button></p>
+
+        <div class="pillola-panel" id="pillola-foto-tempi-pannello" hidden>
+        <p class="pillola-intro">Se il diaframma è la finestra, il tempo di scatto è <strong>per quanto resta aperta</strong>: un battito di ciglia o qualche secondo intero. Si misura in frazioni — 1/1000, 1/250, 1/60 — e decide una cosa sola, ma fondamentale: <strong>come la foto racconta il movimento</strong>. Fermarlo di colpo, o lasciarlo scorrere.</p>
+
+        <h4 class="storia">Tempi veloci: il movimento congelato</h4>
+        <p>Con tempi da <strong>1/1000 a 1/2000 di secondo</strong> si ferma quasi tutto: le ali di una libellula in volo, le gocce di un’onda che si infrange, un uccello che decolla. A <strong>1/250–1/500</strong> si fermano le persone che camminano, i bambini che giocano, lo sport tranquillo. Il prezzo da pagare: tempi così veloci fanno entrare poca luce, quindi servono diaframma aperto o sensibilità ISO più alta.</p>
+
+        <h4 class="storia">Tempi lenti: il movimento che scorre</h4>
+        <p>Con tempi da <strong>1/30 in giù</strong> il movimento non si ferma più: diventa mosso, e il mosso può essere un difetto o una scelta. Una scelta, quando l’acqua si fa seta — è l’ottava pillola, sulla lunga esposizione — o quando di notte i fari delle auto diventano <strong>scie di luce</strong> che disegnano la strada. C’è anche il <em>panning</em>: segui il soggetto in movimento con la macchina, a 1/30–1/60, e lui resta abbastanza nitido mentre lo sfondo scorre via in strisce. Difficile, ma quando riesce è una foto che si muove davvero.</p>
+
+        <h4 class="storia">La regola 1/focale: non muovere la foto</h4>
+        <p>Il nemico dei tempi lenti a mano libera è il tremolio delle mani: se il tempo è troppo lungo, viene mossa tutta la foto, anche il soggetto fermo. La regola pratica è semplice: <strong>il tempo non deve essere più lento di 1 diviso la focale</strong>. Con un 200mm, almeno 1/200; con un 40mm, basta 1/40; con il 14mm si arriva a 1/15. Più la focale è lunga, più ingrandisce anche il tremolio.</p>
+        <p>Con la mia attrezzatura: il <strong>Samyang 14mm</strong> si tiene a mano libera quasi sempre; il <strong>70-200mm</strong> a 200mm chiede 1/200; il <strong>300mm</strong> chiede 1/300, e sulla <strong>EOS 30D</strong>, che ingrandisce di più, meglio stare intorno a 1/500. Per fortuna il 70-200 e il 300 hanno lo <strong>stabilizzatore</strong> (la sigla IS): compensa il tremolio delle mani e regala qualche stop, permettendo tempi più lenti a mano libera. Ma attenzione: lo stabilizzatore ferma <em>te</em>, non il soggetto — una libellula in volo a 1/60 viene mossa lo stesso.</p>
+
+        <h4 class="storia">Quando serve il treppiede</h4>
+        <p>Sotto la regola 1/focale, e sempre con i tempi da un secondo in su, il treppiede non è un optional: è lui che tiene la macchina immobile mentre il mondo si muove. Acqua setosa, scie di luce, foto notturne: tutto passa da lì. E con il treppiede lo stabilizzatore va spento, perché cercando vibrazioni che non ci sono rischia di introdurne lui.</p>
+
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p><strong>Tempi veloci per fermare, tempi lenti per far scorrere.</strong> A mano libera, mai più lenti di 1/focale; lo stabilizzatore aiuta le mani ma non ferma il soggetto; per i tempi lunghi veri, treppiede. Il tempo di scatto è la scelta tra un istante e una durata.</p>
+
+        <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-foto-tempi-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-foto-tempi-pannello" aria-label="Chiudi la pillola sui tempi di scatto e torna alla sua copertina">Chiudi la pillola</button></p>
+        </div>
+        </section>
+
+        <section class="pillola" aria-labelledby="titolo-pillola-foto-iso">
+        <p class="pillola-num">Terza pillola 💊</p>
+        <h3 class="pillola-title" id="titolo-pillola-foto-iso">Gli ISO: la sensibilità e il rumore</h3>
+        <figure class="link-cover foto-iso-cover">
+          <img src="assets/firenze-notte-albero.jpg" alt="Firenze di notte: un albero contorto e senza foglie in primo piano incornicia la torre illuminata di Palazzo Vecchio e le luci della città" width="534" height="800" loading="lazy">
+        </figure>
+        <p class="credit">In copertina: Firenze di notte, l’albero contorto e Palazzo Vecchio. Di notte la luce è poca: è lì che gli ISO entrano in gioco. Tocca la copertina per ingrandirla.</p>
+
+        <p class="pillola-btn-row"><button type="button" class="pillola-btn" id="pillola-foto-iso-btn" data-pillola-action="toggle" data-open-label="Apri la pillola sugli ISO: cosa sono, il rumore agli ISO alti, quando alzarli e quando tenerli bassi" data-close-label="Chiudi la pillola sugli ISO e torna alla copertina" aria-expanded="false" aria-controls="pillola-foto-iso-pannello" aria-label="Apri la pillola sugli ISO: cosa sono, il rumore agli ISO alti, quando alzarli e quando tenerli bassi">Apri la pillola</button></p>
+
+        <div class="pillola-panel" id="pillola-foto-iso-pannello" hidden>
+        <p class="pillola-intro">Diaframma e tempi decidono quanta luce entra e per quanto. Gli ISO decidono <strong>quanto la macchina è sensibile a quella luce</strong>: sono il terzo lato del triangolo dell’esposizione. Alzarli è come alzare il volume di una radio: si sente di più, ma insieme alla musica sale anche il fruscio.</p>
+
+        <h4 class="storia">La scala degli ISO</h4>
+        <p>La scala va per raddoppi: <strong>100, 200, 400, 800, 1600, 3200</strong> e oltre. Ogni raddoppio è uno stop di luce in più: a ISO 400 la macchina «vede» il doppio che a ISO 200, quindi puoi usare un tempo due volte più veloce o chiudere il diaframma di uno stop. È la moneta di scambio tra le tre pillole: luce poca? Paghi con gli ISO.</p>
+        <table class="confronto">
+          <caption>Gli ISO in pratica</caption>
+          <thead>
+            <tr><th scope="col">ISO</th><th scope="col">Quando</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">100 – 200</th><td data-label="Quando">Giorno pieno, paesaggi, lunga esposizione sul treppiede: la qualità migliore, niente rumore</td></tr>
+            <tr><th scope="row">400 – 800</th><td data-label="Quando">Cielo coperto, ombra, interni luminosi, prime ore e tramonto</td></tr>
+            <tr><th scope="row">1600 – 3200</th><td data-label="Quando">Sera, interni, soggetti in movimento con poca luce: il rumore si vede, ma la foto si porta a casa</td></tr>
+            <tr><th scope="row">6400 e oltre</th><td data-label="Quando">Quasi buio: meglio una foto rumorosa che nessuna foto</td></tr>
+          </tbody>
+        </table>
+
+        <h4 class="storia">Il rumore: il prezzo degli ISO alti</h4>
+        <p>Il segnale del sensore, amplificato, porta con sé i suoi difetti: <strong>puntini chiari e colorati</strong> soprattutto nelle zone scure, colori che si sporcano, dettagli fini che si impastano. È il rumore digitale, il cugino moderno della grana della pellicola. Si nota di più nelle ombre e ingrandendo molto; a schermo intero, spesso, si perdona volentieri.</p>
+        <p>Conta anche la macchina: un sensore grande raccoglie più luce e regge meglio gli ISO alti. La mia <strong>Canon EOS 5D Mark II</strong>, full frame, a ISO 1600–3200 resta utilizzabile; la <strong>EOS 30D</strong>, più anziana e con sensore più piccolo, chiede di fermarsi prima. Ma la regola vale per tutte: <strong>gli ISO si alzano quanto serve, non di più</strong>.</p>
+
+        <h4 class="storia">Quando alzarli, quando tenerli bassi</h4>
+        <p><span class="film-label">Alzali senza paura</span><br>Quando l’alternativa è il mosso: un soggetto che si muove la sera, un interno senza flash, una macro a mano libera con il vento che sposta lo stelo. Una foto nitida con un po’ di rumore batte sempre una foto pulita e mossa: il rumore si può ridurre, il mosso no.</p>
+        <p><span class="film-label">Tienili bassi</span><br>Quando la luce basta o il soggetto sta fermo: paesaggi, lunga esposizione, still life, tutto ciò che sta sul treppiede. Lì ISO 100 dà il massimo: colori puliti, ombre lisce, dettagli pieni.</p>
+        <p><span class="film-label">L’ISO automatico, con un limite</span><br>Molte macchine permettono l’ISO automatico con un tetto massimo: tu scegli diaframma e tempo, lei alza la sensibilità solo quanto serve, senza superare il limite che hai deciso. È un buon compromesso quando la luce cambia in fretta, per esempio inseguendo una farfalla tra sole e ombra.</p>
+
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p><strong>ISO bassi per la qualità, ISO alti per non perdere la foto.</strong> Parti da 100 e sali solo quando tempi e diaframma non bastano più: il rumore è un prezzo, ma il mosso e la foto mancata costano di più.</p>
+
+        <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-foto-iso-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-foto-iso-pannello" aria-label="Chiudi la pillola sugli ISO e torna alla sua copertina">Chiudi la pillola</button></p>
+        </div>
+        </section>
+
+        <section class="pillola" aria-labelledby="titolo-pillola-foto-reflex">
+        <p class="pillola-num">Quarta pillola 💊</p>
+        <h3 class="pillola-title" id="titolo-pillola-foto-reflex">Reflex analogiche, digitali e mirrorless</h3>
+        <figure class="link-cover foto-reflex-cover">
+          <img src="assets/attrezzatura-canon-eos-5d-mark-ii.jpg" alt="Reflex Canon EOS 5D Mark II nera vista di tre quarti, con un obiettivo montato, su fondo bianco" width="960" height="836" loading="lazy">
+        </figure>
+        <p class="credit">In copertina: la Canon EOS 5D Mark II, reflex digitale full frame. Foto: <a href="https://commons.wikimedia.org/wiki/File:Canon_EOS_5D_Mark_II_with_50mm_1.4_edit1.jpg" target="_blank" rel="noopener">Charles Lanteigne, via Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Tocca la copertina per ingrandirla.</p>
+
+        <p class="pillola-btn-row"><button type="button" class="pillola-btn" id="pillola-foto-reflex-btn" data-pillola-action="toggle" data-open-label="Apri la pillola sulle reflex: analogiche e digitali, lo specchio, pellicola contro sensore e le differenze con le mirrorless" data-close-label="Chiudi la pillola sulle reflex e torna alla copertina" aria-expanded="false" aria-controls="pillola-foto-reflex-pannello" aria-label="Apri la pillola sulle reflex: analogiche e digitali, lo specchio, pellicola contro sensore e le differenze con le mirrorless">Apri la pillola</button></p>
+
+        <div class="pillola-panel" id="pillola-foto-reflex-pannello" hidden>
+        <p class="pillola-intro">«Reflex» vuol dire <strong>specchio</strong>: dentro la macchina c’è uno specchietto inclinato a 45 gradi che riflette l’immagine dell’obiettivo verso l’alto, nel mirino. Così guardi <strong>esattamente ciò che l’obiettivo vede</strong>, attraverso le sue stesse lenti. Quando scatti, lo specchio si solleva di scatto — è quel «clac» inconfondibile — la luce raggiunge la pellicola o il sensore, e per un istante il mirino diventa nero.</p>
+
+        <ul class="astro-list">
+          <li class="astro-item">
+            <figure class="astro-photo">
+              <button type="button" class="film-poster-btn" data-immagine="la reflex analogica Canon AE-1" aria-label="Ingrandisci l’immagine: la reflex analogica Canon AE-1"><img src="assets/reflex-analogica-canon-ae1.jpg" alt="Reflex analogica Canon AE-1 nera con obiettivo FD 50mm f/1.4, vista dall’alto su fondo bianco, con la leva di carica e le ghiere dei tempi" width="960" height="720" loading="lazy"></button>
+              <figcaption>Canon AE-1: la reflex analogica classica, a pellicola.</figcaption>
+            </figure>
+            <div>
+              <h4>La reflex analogica: la pellicola</h4>
+              <p class="film-meta">Esempio: Canon AE-1, classica degli anni Settanta</p>
+              <p>Dentro non c’è un sensore ma un <strong>rullino di pellicola</strong>: 36 pose, poi si riavvolge e si porta a sviluppare. La sensibilità ISO è quella della pellicola caricata e non si cambia fino a rullino finito. Non si vede subito il risultato: si aspetta, e quell’attesa insegnava a pensare prima di scattare. In cambio: una resa particolare, la grana, e macchine meccaniche che funzionano anche senza batteria. I costi sono quelli della pellicola e dello sviluppo, a ogni rullino.</p>
+              <p class="credit">Foto: <a href="https://commons.wikimedia.org/wiki/File:Canon_AE-1_with_FD50mm_F1.4.jpg" target="_blank" rel="noopener">kauhoshi, via Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a>.</p>
+            </div>
+          </li>
+          <li class="astro-item">
+            <figure class="astro-photo">
+              <button type="button" class="film-poster-btn" data-immagine="la reflex digitale Canon EOS 30D" aria-label="Ingrandisci l’immagine: la reflex digitale Canon EOS 30D"><img src="assets/attrezzatura-canon-eos-30d.jpg" alt="Reflex Canon EOS 30D nera vista di fronte, senza obiettivo e con il flash incorporato sollevato, su fondo bianco" width="960" height="960" loading="lazy"></button>
+              <figcaption>Canon EOS 30D: reflex digitale con sensore APS-C.</figcaption>
+            </figure>
+            <div>
+              <h4>La reflex digitale: il sensore</h4>
+              <p class="film-meta">Esempi: le mie Canon EOS 30D e EOS 5D Mark II</p>
+              <p>Lo specchio e il mirino ottico restano, ma al posto della pellicola c’è un <strong>sensore elettronico</strong>: la foto si vede subito, gli ISO si cambiano a ogni scatto, le schede tengono migliaia di immagini e scattare non costa quasi nulla. Il mirino ottico mostra la scena vera, senza ritardi e senza consumare batteria. In cambio la macchina è grande e pesante, lo specchio fa rumore e vibra, e la messa a fuoco automatica lavora con sensori dedicati, meno flessibili di quelli moderni.</p>
+              <p class="credit">Foto: <a href="https://commons.wikimedia.org/wiki/File:Canon_EOS_30D.jpg" target="_blank" rel="noopener">Nebrot, via Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</p>
+            </div>
+          </li>
+          <li class="astro-item">
+            <figure class="astro-photo">
+              <button type="button" class="film-poster-btn" data-immagine="la mirrorless Sony A7 senza obiettivo, con il sensore scoperto" aria-label="Ingrandisci l’immagine: la mirrorless Sony A7 senza obiettivo, con il sensore scoperto"><img src="assets/mirrorless-sony-a7.jpg" alt="Mirrorless Sony A7 nera vista di fronte senza obiettivo: dentro l’attacco si vede il sensore full frame scoperto, senza specchio davanti" width="960" height="640" loading="lazy"></button>
+              <figcaption>Sony A7 mirrorless senza obiettivo: si vede il sensore, nessuno specchio.</figcaption>
+            </figure>
+            <div>
+              <h4>La mirrorless: via lo specchio</h4>
+              <p class="film-meta">Esempio: Sony A7, mirrorless full frame</p>
+              <p>«Mirrorless» vuol dire <strong>senza specchio</strong>: il sensore è sempre esposto alla luce dell’obiettivo e alimenta un <strong>mirino elettronico</strong>, un piccolo schermo che mostra la foto come verrà, esposizione compresa. La macchina diventa più piccola, leggera e silenziosa, la messa a fuoco riconosce occhi e volti, e si vede in anticipo se la foto sarà troppo scura o troppo chiara. In cambio il mirino elettronico consuma batteria, al buio può diventare granuloso e con un filo di ritardo, e il sensore scoperto raccoglie polvere più facilmente quando si cambia obiettivo.</p>
+              <p class="credit">Foto: <a href="https://commons.wikimedia.org/wiki/File:Sony_Alpha_ILCE-7_(A7)_full-frame_camera_no_body_cap.jpg" target="_blank" rel="noopener">Jürgen Matern, via Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</p>
+            </div>
+          </li>
+        </ul>
+
+        <h4 class="storia">Mirino ottico contro mirino elettronico</h4>
+        <p>È la differenza che si sente di più. L’<strong>ottico</strong> della reflex mostra la realtà: luminoso, immediato, fedele ai colori, ma non dice come verrà la foto — l’esposizione la scopri dopo. L’<strong>elettronico</strong> della mirrorless mostra già la foto: se è troppo scura lo vedi prima di scattare, e puoi ingrandire per mettere a fuoco a mano con precisione, una manna in macro. In compenso è uno schermo: consuma, e di notte o in controluce può affaticare.</p>
+
+        <h4 class="storia">Vantaggi e svantaggi in breve</h4>
+        <table class="confronto">
+          <caption>Analogico, reflex digitale e mirrorless a confronto</caption>
+          <thead>
+            <tr><th scope="col">Tipo</th><th scope="col">Punti forti</th><th scope="col">Punti deboli</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Analogica</th><td data-label="Punti forti">Resa della pellicola, semplicità meccanica, lentezza che insegna</td><td data-label="Punti deboli">36 pose, costi a rullino, risultato da aspettare, ISO fissi</td></tr>
+            <tr><th scope="row">Reflex digitale</th><td data-label="Punti forti">Mirino ottico vero, batteria che dura, obiettivi usati a buon prezzo</td><td data-label="Punti deboli">Grande e pesante, specchio rumoroso, sviluppo ormai fermo</td></tr>
+            <tr><th scope="row">Mirrorless</th><td data-label="Punti forti">Piccola e silenziosa, anteprima dell’esposizione, autofocus sugli occhi</td><td data-label="Punti deboli">Batteria più corta, mirino elettronico al buio, sensore esposto alla polvere</td></tr>
+          </tbody>
+        </table>
+        <p>Le mie due Canon sono reflex digitali e fanno ancora benissimo il loro lavoro: la <strong>30D</strong> con sensore APS-C e la <strong>5D Mark II</strong> full frame. Le mirrorless sono il presente e il futuro delle case fotografiche, ma la foto la fa sempre chi sta dietro la macchina: <strong>specchio o no, contano luce, pazienza e occhio</strong>.</p>
+
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p>Analogica: pellicola e attesa. Reflex digitale: specchio, mirino vero e sensore. Mirrorless: niente specchio, mirino-schermo che mostra già la foto. <strong>Tre modi di guardare, la stessa luce da catturare.</strong></p>
+
+        <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-foto-reflex-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-foto-reflex-pannello" aria-label="Chiudi la pillola sulle reflex e torna alla sua copertina">Chiudi la pillola</button></p>
+        </div>
+        </section>
+
+        <section class="pillola" aria-labelledby="titolo-pillola-foto-bianconero">
+        <p class="pillola-num">Quinta pillola 💊</p>
+        <h3 class="pillola-title" id="titolo-pillola-foto-bianconero">Il bianco e nero: pellicola e digitale</h3>
+        <figure class="link-cover foto-bianconero-cover">
+          <img src="assets/boccadarno.jpg" alt="Boccadarno in bianco e nero: le capanne da pesca su palafitte emergono da un mare calmo e luminoso" width="800" height="534" loading="lazy">
+        </figure>
+        <p class="credit">In copertina: Boccadarno in bianco e nero, le capanne da pesca sul mare calmo. Senza colori restano le forme, la luce e i toni di grigio. Tocca la copertina per ingrandirla.</p>
+
+        <p class="pillola-btn-row"><button type="button" class="pillola-btn" id="pillola-foto-bianconero-btn" data-pillola-action="toggle" data-open-label="Apri la pillola sul bianco e nero: pellicola e sviluppo contro conversione digitale, grana contro rumore, filtri colorati e controllo dei toni" data-close-label="Chiudi la pillola sul bianco e nero e torna alla copertina" aria-expanded="false" aria-controls="pillola-foto-bianconero-pannello" aria-label="Apri la pillola sul bianco e nero: pellicola e sviluppo contro conversione digitale, grana contro rumore, filtri colorati e controllo dei toni">Apri la pillola</button></p>
+
+        <div class="pillola-panel" id="pillola-foto-bianconero-pannello" hidden>
+        <p class="pillola-intro">Togliere il colore non è una mancanza: è una scelta. Senza colori restano <strong>luce, forme, texture e contrasti</strong>, e la foto diventa più essenziale, a volte più vera. Ma il bianco e nero della pellicola e quello del digitale nascono in due modi molto diversi.</p>
+
+        <h4 class="storia">In analogico: la pellicola e lo sviluppo</h4>
+        <p>La pellicola in bianco e nero è coperta di sali d’argento sensibili alla luce: dove la luce arriva forte, dopo lo sviluppo in camera oscura l’argento diventa nero; dove non arriva, resta trasparente. Dal negativo si stampa la foto, proiettandolo su carta sensibile. Ogni passaggio è una scelta: <strong>pellicola</strong> più o meno sensibile, <strong>sviluppo</strong> più o meno lungo per alzare o abbassare il contrasto, <strong>carta</strong> più o meno contrastata, e in stampa si può schiarire o scurire zone precise coprendo la luce con le mani — il famoso «brucia e scherma».</p>
+        <p>La <strong>grana</strong> è la texture dell’argento stesso: pellicole sensibili hanno grana grossa e visibile, quelle lente grana fine quasi invisibile. È un difetto che è diventato un carattere: la grana dà materia all’immagine, soprattutto nelle ombre.</p>
+
+        <h4 class="storia">In digitale: la conversione</h4>
+        <p>Il sensore registra sempre i colori. Il bianco e nero digitale nasce dopo, <strong>convertendo</strong> la foto a colori in toni di grigio — meglio farlo al computer, da un file RAW, che con il bianco e nero già pronto della macchina: la conversione fatta da te decide <em>come</em> ogni colore diventa grigio. Un cielo azzurro può diventare grigio chiaro o quasi nero, un viso può staccarsi dallo sfondo o confondersi: è lì il controllo dei toni.</p>
+        <p>Al posto della grana c’è il <strong>rumore</strong> degli ISO alti, di cui parla la terza pillola: puntini irregolari, spesso colorati. In bianco e nero il rumore colorato sparisce e resta una texture simile alla grana: è uno dei motivi per cui le foto notturne rumorose, convertite in B&amp;N, spesso funzionano meglio che a colori. E se la grana piace, in digitale si può anche aggiungere a piacere, fine o grossa.</p>
+
+        <h4 class="storia">I filtri colorati: il trucco dei toni</h4>
+        <p>Il segreto classico del bianco e nero sono i <strong>filtri colorati</strong>. In analogico si avvitano davanti all’obiettivo; in digitale si simulano nella conversione, con gli stessi effetti:</p>
+        <table class="confronto">
+          <caption>I filtri colorati nel bianco e nero</caption>
+          <thead>
+            <tr><th scope="col">Filtro</th><th scope="col">Effetto</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Giallo</th><td data-label="Effetto">Scurisce un poco il cielo azzurro, fa risaltare le nuvole: l’effetto naturale, quasi sempre</td></tr>
+            <tr><th scope="row">Arancione</th><td data-label="Effetto">Cielo più scuro e drammatico, pelle più liscia nei ritratti</td></tr>
+            <tr><th scope="row">Rosso</th><td data-label="Effetto">Cielo quasi nero, nuvole bianchissime: l’effetto forte, da usare con giudizio</td></tr>
+            <tr><th scope="row">Verde</th><td data-label="Effetto">Schiarisce foglie e prati, separa i verdi tra loro nel paesaggio</td></tr>
+          </tbody>
+        </table>
+        <p>La regola è semplice: <strong>il filtro schiarisce i colori simili a sé e scurisce quelli opposti</strong>. Il rosso schiarisce i rossi e scurisce l’azzurro del cielo, suo opposto. In digitale lo stesso gioco si fa con i cursori dei colori nella conversione: è il controllo dei toni più potente che ci sia, e con la pellicola andava deciso prima dello scatto, filtro in mano.</p>
+
+        <h4 class="storia">Quando il bianco e nero vince</h4>
+        <p>Quando i colori distraggono o sono brutti: luce dura di mezzogiorno, cielo piatto, interni con luci miste. Quando contano le forme: architettura, scogli e mare in lunga esposizione come Boccadarno qui sopra, ritratti con carattere. E quando la foto è già quasi monocromatica da sola — nebbia, neve, controluce — il B&amp;N la porta fino in fondo. Un consiglio pratico: <strong>scatta a colori e converti dopo</strong>, ma componi già pensando in grigi, guardando luci e ombre invece dei colori.</p>
+
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p>Analogico: argento, sviluppo e grana, decisioni prese prima e in camera oscura. Digitale: conversione dopo, controllo totale dei toni e rumore che diventa texture. In entrambi, <strong>i filtri colorati decidono quanto è scuro il cielo</strong> — e la foto si gioca tutta su luce e contrasti.</p>
+
+        <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-foto-bianconero-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-foto-bianconero-pannello" aria-label="Chiudi la pillola sul bianco e nero e torna alla sua copertina">Chiudi la pillola</button></p>
+        </div>
+        </section>
+
+        <section class="pillola" aria-labelledby="titolo-pillola-foto-software">
+        <p class="pillola-num">Sesta pillola 💊</p>
+        <h3 class="pillola-title" id="titolo-pillola-foto-software">I software per le foto: catalogo, sviluppo e ritocco</h3>
+        <figure class="link-cover foto-software-cover">
+          <img src="assets/via-lattea-montagne.jpg" alt="La Via Lattea attraversa in diagonale un cielo notturno pieno di stelle, sopra la sagoma scura delle montagne e le luci lontane di un paese" width="533" height="800" loading="lazy">
+        </figure>
+        <p class="credit">In copertina: la Via Lattea sopra le montagne, dalla galleria del blog. Foto così nascono due volte: allo scatto e allo sviluppo al computer. Tocca la copertina per ingrandirla.</p>
+
+        <p class="pillola-btn-row"><button type="button" class="pillola-btn" id="pillola-foto-software-btn" data-pillola-action="toggle" data-open-label="Apri la pillola sui software per le foto: Lightroom e Photoshop, le alternative gratuite GIMP, RawTherapee e darktable, Affinity e i prezzi indicativi" data-close-label="Chiudi la pillola sui software e torna alla copertina" aria-expanded="false" aria-controls="pillola-foto-software-pannello" aria-label="Apri la pillola sui software per le foto: Lightroom e Photoshop, le alternative gratuite GIMP, RawTherapee e darktable, Affinity e i prezzi indicativi">Apri la pillola</button></p>
+
+        <div class="pillola-panel" id="pillola-foto-software-pannello" hidden>
+        <p class="pillola-intro">I programmi per le foto fanno due mestieri diversi, e confonderli è l’errore più comune. Il primo è <strong>gestire e sviluppare</strong>: catalogare migliaia di foto, scegliere le buone e sviluppare i file RAW regolando luce, colori e contrasto. Il secondo è il <strong>fotoritocco</strong>: lavorare su una foto alla volta, con livelli e maschere, togliere un elemento, unire più immagini. Alcuni programmi fanno il primo mestiere, altri il secondo, e i più bravi fotografi li usano in coppia.</p>
+
+        <h4 class="storia">Catalogo e sviluppo RAW</h4>
+        <p><span class="film-label">Adobe Lightroom</span><br>Lo standard di fatto: importa le foto in un catalogo, le organizza con parole chiave e valutazioni, e sviluppa i RAW con cursori semplici — esposizione, ombre, luci, colori, nitidezza, conversione in bianco e nero come nella quinta pillola. Le modifiche non distruggono mai l’originale. Solo in abbonamento.</p>
+        <p><span class="film-label">darktable e RawTherapee, gratuiti</span><br>Le due alternative libere e gratuite a Lightroom. <strong>darktable</strong> ha catalogo e sviluppo, potente ma con un’interfaccia da imparare. <strong>RawTherapee</strong> è specializzato nello sviluppo RAW fine, con controlli molto dettagliati, ma senza vero catalogo. Entrambi leggono i RAW delle Canon senza problemi e non costano nulla, per sempre.</p>
+
+        <h4 class="storia">Fotoritocco</h4>
+        <p><span class="film-label">Adobe Photoshop</span><br>Il programma di ritocco per eccellenza: livelli, maschere, selezioni precise, rimozione di elementi, fotomontaggi, e oggi anche strumenti di intelligenza artificiale che riempiono e allargano le immagini. Per la fotografia normale è spesso più del necessario, ma quando serve, non ha rivali. Solo in abbonamento.</p>
+        <p><span class="film-label">GIMP, gratuito</span><br>Il «Photoshop gratuito» storico: livelli, maschere e quasi tutti gli strumenti di ritocco, senza spendere nulla. L’interfaccia è meno rifinita e mancano le funzioni AI più recenti, ma per ritagliare, correggere, clonare e preparare le foto per il blog basta e avanza.</p>
+        <p><span class="film-label">Affinity, gratuito con account</span><br>Un tempo si chiamava Affinity Photo e si comprava una volta sola, come alternativa a Photoshop senza abbonamento. Da quando Canva ha acquistato la casa che lo produceva, è diventato un’unica app — fotoritocco, vettoriale e impaginazione insieme — <strong>gratuita per i privati</strong> con un account Canva gratuito; si pagano solo le funzioni di intelligenza artificiale di Canva. Per chi vuole un ritocco professionale senza abbonamento Adobe, è oggi la strada più semplice.</p>
+
+        <h4 class="storia">Quanto costano, all’incirca</h4>
+        <table class="confronto">
+          <caption>Prezzi indicativi, dicembre 2026 — possono cambiare, da verificare prima di acquistare</caption>
+          <thead>
+            <tr><th scope="col">Programma</th><th scope="col">Prezzo indicativo</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Adobe Fotografia (Lightroom + Photoshop)</th><td data-label="Prezzo indicativo">Circa 24,39 €/mese, abbonamento annuale</td></tr>
+            <tr><th scope="row">Adobe Lightroom da solo</th><td data-label="Prezzo indicativo">Circa 14,86 €/mese, abbonamento annuale</td></tr>
+            <tr><th scope="row">Adobe Photoshop da solo</th><td data-label="Prezzo indicativo">Circa 26,64 €/mese, abbonamento annuale</td></tr>
+            <tr><th scope="row">Affinity (by Canva)</th><td data-label="Prezzo indicativo">Gratuito con account Canva; funzioni AI con Canva Pro, circa 110 €/anno</td></tr>
+            <tr><th scope="row">GIMP, darktable, RawTherapee</th><td data-label="Prezzo indicativo">Gratuiti, programmi liberi</td></tr>
+          </tbody>
+        </table>
+        <p class="credit">Prezzi Adobe Italia e Canva rilevati a dicembre 2026, IVA inclusa dove indicato: sono indicativi e <strong>possono cambiare</strong>, con offerte e promozioni frequenti. Prima di abbonarsi conviene controllare la pagina ufficiale dei prezzi.</p>
+
+        <h4 class="storia">Da dove partire, in pratica</h4>
+        <p>Per sviluppare i RAW e tenere in ordine l’archivio senza spendere: <strong>darktable o RawTherapee</strong>. Per il ritocco occasionale: <strong>GIMP o Affinity</strong>. Chi fotografa molto e vuole il flusso più comodo e aggiornato, con catalogo, sviluppo e ritocco che si parlano, trova nel piano Fotografia di Adobe la soluzione completa — sapendo che è un affitto mensile, non un acquisto: se smetti di pagare, i programmi si fermano, anche se le foto restano tue.</p>
+        <p>Un’ultima cosa, la più importante: <strong>il software non fa la foto</strong>. Sviluppa bene ciò che lo scatto ha raccolto — luce, momento, composizione restano affare di chi sta dietro la macchina, come raccontano le altre pillole.</p>
+
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p>Catalogo e RAW: Lightroom, oppure darktable e RawTherapee gratis. Ritocco: Photoshop, oppure GIMP e Affinity gratis. <strong>Si può fare tutto senza abbonamento</strong>; Adobe si paga per comodità, integrazione e aggiornamenti continui.</p>
+
+        <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-foto-software-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-foto-software-pannello" aria-label="Chiudi la pillola sui software e torna alla sua copertina">Chiudi la pillola</button></p>
+        </div>
+        </section>
+
+        <section class="pillola" aria-labelledby="titolo-pillola-foto-rugiada">
+        <p class="pillola-num">Settima pillola 💊</p>
+        <h3 class="pillola-title" id="titolo-pillola-foto-rugiada">L’alba e la rugiada: gli insetti fermi</h3>
+        <figure class="link-cover foto-rugiada-cover">
+          <img src="assets/sympetrum-rugiada.jpg" alt="Una libellula Sympetrum fonscolombii appesa a uno stelo secco, ali e corpo interamente coperti di gocce di rugiada, occhio azzurro e rosa" width="534" height="800" loading="lazy">
+        </figure>
+        <p class="credit">In copertina: «Ali di rugiada», la libellula coperta di gocce all’alba, dalla galleria del blog. Tocca la copertina per ingrandirla.</p>
+
+        <p class="pillola-btn-row"><button type="button" class="pillola-btn" id="pillola-foto-rugiada-btn" data-pillola-action="toggle" data-open-label="Apri la pillola sull’alba e la rugiada: perché gli insetti all’alba stanno fermi e come avvicinarli" data-close-label="Chiudi la pillola sull’alba e la rugiada e torna alla copertina" aria-expanded="false" aria-controls="pillola-foto-rugiada-pannello" aria-label="Apri la pillola sull’alba e la rugiada: perché gli insetti all’alba stanno fermi e come avvicinarli">Apri la pillola</button></p>
+
+        <div class="pillola-panel" id="pillola-foto-rugiada-pannello" hidden>
+        <p class="pillola-intro">Di giorno una libellula non si lascia avvicinare: parte prima che tu abbia messo a fuoco. <strong>All’alba invece è un’altra storia</strong>: è fredda, coperta di rugiada, e resta ferma sullo stelo finché il sole non la asciuga e la riscalda. È il momento migliore per fotografarla da vicino, ed è così che nascono quasi tutte le mie libellule in rugiada.</p>
+
+        <h4 class="storia">Perché all’alba stanno fermi</h4>
+        <p>Gli insetti non producono calore come noi: la loro temperatura è quella dell’aria intorno. Dopo una notte fresca i muscoli del volo sono freddi e lenti, e le gocce di rugiada sulle ali appesantiscono tutto. Per partire devono aspettare che il sole li scaldi: <strong>quella mezz’ora di attesa è il nostro tempo per fotografare</strong>. Appena le ali si asciugano, la finestra si chiude.</p>
+
+        <h4 class="storia">Come avvicinarsi senza svegliarli</h4>
+        <p><span class="film-label">Arriva prima del sole</span><br>Conviene essere sul posto quando la luce è ancora poca: si cerca con calma tra gli steli secchi e le punte dell’erba, dove libellule e farfalle passano la notte appese. Quando il primo sole arriva, sei già in posizione.</p>
+        <p><span class="film-label">Muoviti piano, da sotto</span><br>Avvicinati lentamente, senza far vibrare lo stelo e senza coprire il soggetto con la tua ombra: l’ombra improvvisa è un segnale di pericolo. Meglio stare bassi, al livello dell’insetto, e avanzare un passo alla volta fermandosi spesso.</p>
+        <p><span class="film-label">Sfrutta la luce radente</span><br>Il sole basso di lato o in controluce fa brillare ogni goccia di rugiada come una lente. Con la luce alle spalle la foto è più pulita; in controluce è più magica, ma attenzione a non bruciare lo sfondo: sottoesporre di uno stop aiuta a tenere le gocce luminose senza perdere i colori.</p>
+
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p>Sveglia presto, steli cercati con calma, avvicinamento lento e luce radente: <strong>la rugiada fa il resto</strong>, tiene fermo il soggetto e decora la foto gratis. Quando il sole asciuga le ali e la libellula parte, la pillola è finita — e si torna a casa contenti.</p>
+
+        <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-foto-rugiada-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-foto-rugiada-pannello" aria-label="Chiudi la pillola sull’alba e la rugiada e torna alla sua copertina">Chiudi la pillola</button></p>
+        </div>
+        </section>
+
+        <section class="pillola" aria-labelledby="titolo-pillola-foto-lunga-esposizione">
+        <p class="pillola-num">Ottava pillola 💊</p>
+        <h3 class="pillola-title" id="titolo-pillola-foto-lunga-esposizione">La lunga esposizione: l’acqua che diventa seta</h3>
+        <figure class="link-cover foto-lunga-esposizione-cover">
+          <img src="assets/calafuria.jpg" alt="Calafuria in controluce: il sole tramonta sul mare tra gli scogli, l’acqua resa setosa dalla lunga esposizione" width="1024" height="654" loading="lazy">
+        </figure>
+        <p class="credit">In copertina: Calafuria in controluce, al tramonto tra gli scogli, con l’acqua resa setosa dai tempi lunghi. Tocca la copertina per ingrandirla.</p>
+
+        <p class="pillola-btn-row"><button type="button" class="pillola-btn" id="pillola-foto-lunga-esposizione-btn" data-pillola-action="toggle" data-open-label="Apri la pillola sulla lunga esposizione: come rendere l’acqua setosa con i tempi lunghi" data-close-label="Chiudi la pillola sulla lunga esposizione e torna alla copertina" aria-expanded="false" aria-controls="pillola-foto-lunga-esposizione-pannello" aria-label="Apri la pillola sulla lunga esposizione: come rendere l’acqua setosa con i tempi lunghi">Apri la pillola</button></p>
+
+        <div class="pillola-panel" id="pillola-foto-lunga-esposizione-pannello" hidden>
+        <p class="pillola-intro">L’occhio vede le onde una per una, la macchina fotografica no: se l’otturatore resta aperto per qualche secondo, <strong>tutte le onde si sommano</strong> e l’acqua diventa una superficie liscia e setosa, mentre scogli e rocce restano fermi e nitidi. È il contrasto tra ciò che si muove e ciò che sta fermo a fare la foto.</p>
+
+        <h4 class="storia">Quanto tempo serve</h4>
+        <table class="confronto">
+          <caption>L’effetto dei tempi lunghi sull’acqua</caption>
+          <thead>
+            <tr><th scope="col">Tempo</th><th scope="col">Effetto</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">1/4 di secondo</th><td data-label="Effetto">Le onde si ammorbidiscono, ma si vedono ancora</td></tr>
+            <tr><th scope="row">1–2 secondi</th><td data-label="Effetto">L’acqua diventa seta, con le strisce della risacca</td></tr>
+            <tr><th scope="row">5 secondi e oltre</th><td data-label="Effetto">Il mare si fa nebbia, spariscono anche le onde grandi</td></tr>
+          </tbody>
+        </table>
+        <p>Non c’è un tempo giusto in assoluto: dipende da quanto il mare si muove. La cosa migliore è <strong>provare più tempi sulla stessa inquadratura</strong> e scegliere a casa quello che racconta meglio la scena.</p>
+
+        <h4 class="storia">Come si fa, passo passo</h4>
+        <p><span class="film-label">Treppiede e mano lontana</span><br>Con i tempi lunghi la macchina deve stare immobile: treppiede ben piantato, stabilizzatore spento e scatto con l’autoscatto o il comando a distanza, così il dito non fa vibrare nulla.</p>
+        <p><span class="film-label">Poca luce in macchina</span><br>Per allungare i tempi si chiude il diaframma e si tiene la sensibilità ISO al minimo. Se c’è ancora troppa luce — di giorno, per esempio — serve un filtro scuro davanti all’obiettivo; al tramonto e all’ora blu, invece, la luce cala da sola e i tempi si allungano senza aiuti. Un filtro graduato, più scuro in alto, aiuta a non bruciare il cielo tenendo luminoso il mare.</p>
+        <p><span class="film-label">Un punto fermo nella scena</span><br>La foto funziona se c’è qualcosa di immobile e nitido — uno scoglio, una capanna da pesca, un molo — contro cui l’acqua mossa si appoggia. Senza il punto fermo, tutto diventa una macchia.</p>
+
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p>Treppiede, tempi da uno a cinque secondi, ISO al minimo e un elemento fermo in primo piano: <strong>l’acqua si fa seta da sola</strong>. Il momento migliore è il tramonto e l’ora blu, quando la luce è poca e i colori restano.</p>
+
+        <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-foto-lunga-esposizione-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-foto-lunga-esposizione-pannello" aria-label="Chiudi la pillola sulla lunga esposizione e torna alla sua copertina">Chiudi la pillola</button></p>
+        </div>
+        </section>
+
+        <section class="pillola" aria-labelledby="titolo-pillola-foto-macro">
+        <p class="pillola-num">Nona pillola 💊</p>
+        <h3 class="pillola-title" id="titolo-pillola-foto-macro">Il ritratto macro: occhio, sfondo e punto di vista</h3>
+        <figure class="link-cover foto-macro-cover">
+          <img src="assets/mantide-sulla-margherita.jpg" alt="Una mantide snella verde e rosata, aggrappata allo stelo di una margherita bianca con una zampa tesa verso il fiore, su fondo verde vivo sfocato" width="534" height="800" loading="lazy">
+        </figure>
+        <p class="credit">In copertina: la mantide e la margherita, ritratto macro con lo sfondo verde tutto sfocato. Tocca la copertina per ingrandirla.</p>
+
+        <p class="pillola-btn-row"><button type="button" class="pillola-btn" id="pillola-foto-macro-btn" data-pillola-action="toggle" data-open-label="Apri la pillola sul ritratto macro: messa a fuoco sull’occhio, sfondo pulito e punto di vista" data-close-label="Chiudi la pillola sul ritratto macro e torna alla copertina" aria-expanded="false" aria-controls="pillola-foto-macro-pannello" aria-label="Apri la pillola sul ritratto macro: messa a fuoco sull’occhio, sfondo pulito e punto di vista">Apri la pillola</button></p>
+
+        <div class="pillola-panel" id="pillola-foto-macro-pannello" hidden>
+        <p class="pillola-intro">In macro la profondità di campo — la fetta di scena davvero a fuoco — può essere <strong>sottile come un foglio</strong>: pochi millimetri. Per questo il ritratto di un insetto si gioca su tre cose: dove metti a fuoco, cosa c’è dietro il soggetto e da che altezza lo guardi.</p>
+
+        <h4 class="storia">La messa a fuoco va sull’occhio</h4>
+        <p>Come in un ritratto di persona, <strong>l’occhio deve essere nitido</strong>: è lì che guarda chi osserva la foto. Se l’occhio è a fuoco, anche ali e zampe un po’ sfocate vanno bene; il contrario non funziona mai. In macro conviene mettere a fuoco a mano, dondolando piano avanti e indietro finché l’occhio non diventa tagliente, e scattare in quel momento.</p>
+
+        <h4 class="storia">Lo sfondo si sceglie, non si subisce</h4>
+        <p>Un soggetto piccolo si perde se dietro ha steli, foglie e macchie di luce. Il trucco è <strong>spostarsi di pochi centimetri</strong> finché dietro l’insetto c’è solo verde lontano: più lo sfondo è distante, più si scioglie in una tinta uniforme e il soggetto salta fuori. A volte basta abbassarsi o alzarsi di una spanna per cambiare tutto.</p>
+
+        <h4 class="storia">Scendi al suo livello</h4>
+        <p>Fotografare dall’alto schiaccia il soggetto contro il terreno e racconta poco. <strong>Al livello dei suoi occhi</strong>, invece, l’insetto diventa un personaggio: si vede il suo mondo, lo stelo come un albero, il fiore come una casa. Ginocchia a terra e pazienza: il punto di vista è metà della foto.</p>
+        <p>Un’ultima cosa: la luce morbida — cielo velato, ombra aperta, prime ore del mattino — perdona molto più del sole duro di mezzogiorno, che brucia i bianchi e scava ombre nere. E se il soggetto si muove, non inseguirlo: <strong>aspetta che si fermi</strong>, o torna all’alba, come racconta la pillola sulla rugiada.</p>
+
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p>Fuoco sull’occhio, sfondo lontano e pulito, macchina al livello del soggetto e luce morbida: quattro cose semplici che <strong>trasformano un insetto in un ritratto</strong>.</p>
+
+        <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-foto-macro-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-foto-macro-pannello" aria-label="Chiudi la pillola sul ritratto macro e torna alla sua copertina">Chiudi la pillola</button></p>
+        </div>
+        </section>
+
+        <section class="pillola" aria-labelledby="titolo-pillola-foto-generi">
+        <p class="pillola-num">Decima pillola 💊</p>
+        <h3 class="pillola-title" id="titolo-pillola-foto-generi">I generi fotografici: la lista della spesa</h3>
+        <figure class="link-cover foto-generi-cover">
+          <img src="assets/balle-fieno-fioritura.jpg" alt="Balle di fieno in un campo in fioritura sotto un cielo ampio: un paesaggio, uno dei generi della lista" width="800" height="514" loading="lazy">
+        </figure>
+        <p class="credit">In copertina: balle di fieno nel campo in fioritura, un paesaggio. Ma i generi della fotografia sono tanti: eccoli in lista, come la spesa. Tocca la copertina per ingrandirla.</p>
+
+        <p class="pillola-btn-row"><button type="button" class="pillola-btn" id="pillola-foto-generi-btn" data-pillola-action="toggle" data-open-label="Apri la pillola sui generi fotografici: la lista della spesa dei venti generi, ognuno linkabile e spiegato nella sua sottopagina" data-close-label="Chiudi la pillola sui generi fotografici e torna alla copertina" aria-expanded="false" aria-controls="pillola-foto-generi-pannello" aria-label="Apri la pillola sui generi fotografici: la lista della spesa dei venti generi, ognuno linkabile e spiegato nella sua sottopagina">Apri la pillola</button></p>
+
+        <div class="pillola-panel" id="pillola-foto-generi-pannello" hidden>
+        <p class="pillola-intro">La fotografia ha tanti generi quanti sono i modi di guardare: c’è chi insegue le farfalle all’alba, chi la vita di strada, chi le stelle. Eccoli come una <strong>lista della spesa</strong>: venti voci, ognuna da toccare per aprire la sua sottopagina, dove il genere è spiegato semplice — cos’è, cosa serve e i consigli pratici.</p>
+
+        <ul class="generi-lista">
+          <li><a href="#genere-paesaggi"><span class="generi-nome">Paesaggi</span><span class="generi-gloss">montagne, mare, campagne e cieli</span><span class="generi-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#genere-macro"><span class="generi-nome">Macro</span><span class="generi-gloss">il piccolo mondo visto da vicino</span><span class="generi-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#genere-street"><span class="generi-nome">Street</span><span class="generi-gloss">la vita per strada, colta al volo</span><span class="generi-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#genere-nudo"><span class="generi-nome">Nudo</span><span class="generi-gloss">il corpo come forma e luce</span><span class="generi-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#genere-ritratti"><span class="generi-nome">Ritratti</span><span class="generi-gloss">volti, sguardi e carattere</span><span class="generi-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#genere-naturalistica"><span class="generi-nome">Naturalistica</span><span class="generi-gloss">animali e piante nel loro ambiente</span><span class="generi-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#genere-architettura"><span class="generi-nome">Architettura</span><span class="generi-gloss">edifici, chiese e interni</span><span class="generi-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#genere-still-life"><span class="generi-nome">Still life</span><span class="generi-gloss">oggetti e nature morte</span><span class="generi-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#genere-sport"><span class="generi-nome">Sport</span><span class="generi-gloss">azione, velocità e attimo decisivo</span><span class="generi-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#genere-reportage"><span class="generi-nome">Reportage e documentaria</span><span class="generi-gloss">raccontare fatti, luoghi e persone</span><span class="generi-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#genere-notturna"><span class="generi-nome">Notturna e astrofotografia</span><span class="generi-gloss">stelle, Via Lattea e città di notte</span><span class="generi-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#genere-lunga-esposizione"><span class="generi-nome">Lunga esposizione</span><span class="generi-gloss">acqua setosa e tempo che scorre</span><span class="generi-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#genere-abstract-liquid-art"><span class="generi-nome">Abstract e Liquid Art</span><span class="generi-gloss">forme, colori e gocce d’acqua</span><span class="generi-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#genere-food"><span class="generi-nome">Food</span><span class="generi-gloss">cibo e ricette da assaggiare con gli occhi</span><span class="generi-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#genere-viaggio"><span class="generi-nome">Viaggio</span><span class="generi-gloss">luoghi visitati e strade percorse</span><span class="generi-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#genere-moda"><span class="generi-nome">Moda</span><span class="generi-gloss">abiti, pose e messa in scena</span><span class="generi-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#genere-fine-art"><span class="generi-nome">Fine art</span><span class="generi-gloss">la fotografia come opera d’arte</span><span class="generi-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#genere-minimalista"><span class="generi-nome">Minimalista</span><span class="generi-gloss">poco, ma detto bene</span><span class="generi-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#genere-infrarosso"><span class="generi-nome">Infrarosso</span><span class="generi-gloss">la luce che l’occhio non vede</span><span class="generi-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#genere-stenopeica-solargrafia"><span class="generi-nome">Stenopeica e solargrafia</span><span class="generi-gloss">un foro, una lattina, mesi di Sole</span><span class="generi-freccia" aria-hidden="true">→</span></a></li>
+        </ul>
+        <p>Non serve farli tutti: ognuno trova i suoi. Ma conoscerli aiuta a capire cosa si sta fotografando — e a provare, ogni tanto, una voce nuova della lista.</p>
+
+        <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-foto-generi-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-foto-generi-pannello" aria-label="Chiudi la pillola sui generi fotografici e torna alla sua copertina">Chiudi la pillola</button></p>
+        </div>
+        </section>
+      </div>
+    </article>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-genere-paesaggi" hidden aria-labelledby="titolo-genere-paesaggi">
+  <div class="wrap">
+    <a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a>
+    <div class="recipe-page-head">
+      <p class="date">Pillole di fotografia · Generi fotografici</p>
+      <h2 id="titolo-genere-paesaggi" tabindex="-1">Paesaggi</h2>
+      <p>Montagne, mare, campagne e cieli.</p>
+    </div>
+    <article class="article">
+      <div class="article-body">
+        <h4 class="storia">Cos’è</h4>
+        <p>È la fotografia dei luoghi ampi: montagne, mare, campagne, laghi e cieli. Il soggetto non è una cosa sola, ma l’insieme — e la luce che lo trasforma. Lo stesso posto all’alba, a mezzogiorno e al tramonto sembra tre posti diversi: nel paesaggio, l’ora conta quanto il luogo.</p>
+        <h4 class="storia">Cosa serve</h4>
+        <p>Un grandangolo (da 14 a 24 mm sul pieno formato) per abbracciare la scena, o un medio tele per schiacciare i piani e isolare un dettaglio lontano. Treppiede per le ore con poca luce, diaframma chiuso a f/8–f/11 per avere tutto a fuoco dal primo piano all’orizzonte, come racconta la prima pillola.</p>
+        <h4 class="storia">Consigli pratici</h4>
+        <ul class="generi-consigli">
+          <li>Cerca un primo piano — un sasso, un fiore, una staccionata — che dia profondità alla scena e guidi l’occhio verso il fondo.</li>
+          <li>Alba e tramonto danno luce radente, ombre lunghe e colori caldi; a mezzogiorno la luce è piatta e dura.</li>
+          <li>Guarda il cielo prima di partire: nuvole e nebbia spesso fanno la foto più del luogo stesso.</li>
+        </ul>
+        <h4 class="storia">Nel blog</h4>
+        <p>Nel blog i paesaggi stanno nei <a href="#luoghi-visitati">Luoghi visitati</a> e tra le <a href="#fotografie">Fotografie</a>.</p>
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p>Primo piano, luce giusta e tutto a fuoco: il paesaggio si aspetta più che scattarsi.</p>
+        <p class="generi-nav"><a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a> <a class="back-link" href="#genere-macro">Macro →</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-genere-macro" hidden aria-labelledby="titolo-genere-macro">
+  <div class="wrap">
+    <a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a>
+    <div class="recipe-page-head">
+      <p class="date">Pillole di fotografia · Generi fotografici</p>
+      <h2 id="titolo-genere-macro" tabindex="-1">Macro</h2>
+      <p>Il piccolo mondo visto da vicino.</p>
+    </div>
+    <article class="article">
+      <div class="article-body">
+        <h4 class="storia">Cos’è</h4>
+        <p>La macrofotografia ingrandisce il piccolo: insetti, fiori, gocce, texture. In senso stretto è macro quando il soggetto viene riprodotto sul sensore grande quanto è nella realtà (rapporto 1:1) o più. È il genere che trasforma un prato in una giungla e una farfalla in un personaggio.</p>
+        <h4 class="storia">Cosa serve</h4>
+        <p>Un obiettivo macro dedicato — nel blog, il Sigma 180mm f/3.5 — oppure tubi di prolunga o lenti addizionali per avvicinarsi con obiettivi normali. La profondità di campo è di pochi millimetri: fuoco sull’occhio, diaframma chiuso quanto basta e tanta pazienza, come nella nona pillola.</p>
+        <h4 class="storia">Consigli pratici</h4>
+        <ul class="generi-consigli">
+          <li>All’alba gli insetti sono freddi e coperti di rugiada: stanno fermi e si lasciano avvicinare, come racconta la settima pillola.</li>
+          <li>Scendi al livello del soggetto: dall’alto si schiaccia, di fronte diventa un ritratto.</li>
+          <li>Scegli lo sfondo spostandoti di pochi centimetri: verde lontano e pulito fa saltare fuori il soggetto.</li>
+        </ul>
+        <h4 class="storia">Nel blog</h4>
+        <p>È il cuore del blog: <a href="#farfalle-e-falene">Farfalle e falene</a>, <a href="#altri-insetti">Altri insetti</a> e <a href="#orchidee">Orchidee</a>.</p>
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p>Occhio a fuoco, sfondo pulito, macchina al suo livello: il piccolo diventa grande.</p>
+        <p class="generi-nav"><a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a> <a class="back-link" href="#genere-paesaggi">← Paesaggi</a> <a class="back-link" href="#genere-street">Street →</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-genere-street" hidden aria-labelledby="titolo-genere-street">
+  <div class="wrap">
+    <a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a>
+    <div class="recipe-page-head">
+      <p class="date">Pillole di fotografia · Generi fotografici</p>
+      <h2 id="titolo-genere-street" tabindex="-1">Street</h2>
+      <p>La vita per strada, colta al volo.</p>
+    </div>
+    <article class="article">
+      <div class="article-body">
+        <h4 class="storia">Cos’è</h4>
+        <p>La street photography racconta la vita quotidiana in strada e nei luoghi pubblici: gesti, incontri, attese, piccole scene che durano un attimo e non si ripetono. Non si mette in posa niente: si osserva, si aspetta e si coglie. Il suo fascino è che la realtà scrive la storia da sola.</p>
+        <h4 class="storia">Cosa serve</h4>
+        <p>Poco e leggero: una macchina piccola e discreta, un obiettivo fisso grandangolare o normale (28–50 mm) per stare dentro la scena, tempi veloci per non perdere l’attimo. Conta più l’occhio che l’attrezzatura: molti grandi fotografi di strada usavano una sola focale per tutta la vita.</p>
+        <h4 class="storia">Consigli pratici</h4>
+        <ul class="generi-consigli">
+          <li>Trova uno sfondo interessante — una luce, un muro, un passaggio — e aspetta che qualcuno lo attraversi: la scena arriva da sé.</li>
+          <li>Rispetto prima di tutto: fotografare in luogo pubblico è in genere consentito, ma pubblicare volti riconoscibili tocca la privacy delle persone; per un ritratto ravvicinato, chiedere è la via più pulita.</li>
+          <li>Lavora in serie su un tema — mani, ombre, attese alla fermata — invece di inseguire scatti singoli.</li>
+        </ul>
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p>Non inseguire la scena: preparala e lascia che la strada te la porti.</p>
+        <p class="generi-nav"><a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a> <a class="back-link" href="#genere-macro">← Macro</a> <a class="back-link" href="#genere-nudo">Nudo →</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-genere-nudo" hidden aria-labelledby="titolo-genere-nudo">
+  <div class="wrap">
+    <a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a>
+    <div class="recipe-page-head">
+      <p class="date">Pillole di fotografia · Generi fotografici</p>
+      <h2 id="titolo-genere-nudo" tabindex="-1">Nudo</h2>
+      <p>Il corpo come forma e luce.</p>
+    </div>
+    <article class="article">
+      <div class="article-body">
+        <h4 class="storia">Cos’è</h4>
+        <p>Il nudo artistico fotografa il corpo umano come forma, linea e luce, nella tradizione della pittura e della scultura: pose, curve e ombre contano più dell’identità della persona. È un genere antico e delicato, che vive di rispetto e di fiducia tra chi fotografa e chi posa.</p>
+        <h4 class="storia">Cosa serve</h4>
+        <p>Luce morbida e controllata — una finestra ampia o luci da studio — uno sfondo semplice e focali medie o lunghe (50–135 mm) che non deformano le proporzioni. Il bianco e nero, come nella quinta pillola, spesso aiuta: toglie il colore e lascia forme e toni.</p>
+        <h4 class="storia">Consigli pratici</h4>
+        <ul class="generi-consigli">
+          <li>Consenso chiaro e scritto prima di tutto: la persona deve essere maggiorenne, sapere come le foto verranno usate e poter dire di no in ogni momento.</li>
+          <li>Prepara pose e riferimenti in anticipo e parla con chi posa: la fiducia si vede nella foto più della tecnica.</li>
+          <li>Pensa in linee e ombre: una luce laterale disegna le forme meglio di una frontale e piatta.</li>
+        </ul>
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p>Forma, luce e rispetto: senza fiducia non c’è foto, c’è solo un corpo.</p>
+        <p class="generi-nav"><a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a> <a class="back-link" href="#genere-street">← Street</a> <a class="back-link" href="#genere-ritratti">Ritratti →</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-genere-ritratti" hidden aria-labelledby="titolo-genere-ritratti">
+  <div class="wrap">
+    <a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a>
+    <div class="recipe-page-head">
+      <p class="date">Pillole di fotografia · Generi fotografici</p>
+      <h2 id="titolo-genere-ritratti" tabindex="-1">Ritratti</h2>
+      <p>Volti, sguardi e carattere.</p>
+    </div>
+    <article class="article">
+      <div class="article-body">
+        <h4 class="storia">Cos’è</h4>
+        <p>Il ritratto racconta una persona: il volto, lo sguardo, le mani, il luogo in cui vive o lavora. Può essere posato in studio o colto sul momento, ma in entrambi i casi la foto riesce quando chi guarda sente di aver incontrato qualcuno, non solo visto una faccia.</p>
+        <h4 class="storia">Cosa serve</h4>
+        <p>Focali da 50 a 135 mm: non deformano il viso come un grandangolo e, a diaframma aperto, sciolgono lo sfondo dietro il soggetto — la prima pillola spiega perché. Luce morbida: ombra aperta, finestra o cielo velato valgono più di qualsiasi flash.</p>
+        <h4 class="storia">Consigli pratici</h4>
+        <ul class="generi-consigli">
+          <li>Metti a fuoco sull’occhio più vicino: se lo sguardo è nitido, il ritratto regge.</li>
+          <li>Parla con la persona e scatta tra una frase e l’altra: le espressioni vere arrivano quando si dimentica la macchina.</li>
+          <li>Cura lo sfondo quanto il volto: pochi elementi, lontani e sfocati, e il soggetto respira.</li>
+        </ul>
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p>Occhio a fuoco, luce morbida e una conversazione vera: il resto viene da sé.</p>
+        <p class="generi-nav"><a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a> <a class="back-link" href="#genere-nudo">← Nudo</a> <a class="back-link" href="#genere-naturalistica">Naturalistica →</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-genere-naturalistica" hidden aria-labelledby="titolo-genere-naturalistica">
+  <div class="wrap">
+    <a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a>
+    <div class="recipe-page-head">
+      <p class="date">Pillole di fotografia · Generi fotografici</p>
+      <h2 id="titolo-genere-naturalistica" tabindex="-1">Naturalistica</h2>
+      <p>Animali e piante nel loro ambiente.</p>
+    </div>
+    <article class="article">
+      <div class="article-body">
+        <h4 class="storia">Cos’è</h4>
+        <p>La fotografia naturalistica ritrae animali e piante nel loro ambiente, senza disturbarli: uccelli, mammiferi, insetti, fiori e gli habitat in cui vivono. A differenza della macro, che ingrandisce il piccolo, qui spesso il soggetto è lontano e selvatico: servono distanza, silenzio e conoscenza delle abitudini.</p>
+        <h4 class="storia">Cosa serve</h4>
+        <p>Teleobiettivi lunghi (da 300 mm in su) per restare lontani e non spaventare, tempi veloci per fermare il movimento e messa a fuoco continua per chi si sposta. Nel blog il Canon EF 300mm f/4L IS, anche con il moltiplicatore Sigma 1.4x, è l’obiettivo di questo genere.</p>
+        <h4 class="storia">Consigli pratici</h4>
+        <ul class="generi-consigli">
+          <li>Studia prima il soggetto: dove si posa, a che ora passa, da dove arriva la luce. La foto si prepara a casa.</li>
+          <li>Prime ore del mattino e tardo pomeriggio: animali attivi e luce bella insieme.</li>
+          <li>Il benessere dell’animale viene prima della foto: niente richiami, niente nidi disturbati, distanza sempre rispettata.</li>
+        </ul>
+        <h4 class="storia">Nel blog</h4>
+        <p>Nel blog: <a href="#farfalle-e-falene">Farfalle e falene</a>, <a href="#bruchi">Bruchi</a>, <a href="#altri-insetti">Altri insetti</a> e <a href="#orchidee">Orchidee</a>.</p>
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p>Conoscere il soggetto e aspettarlo: la natura non si insegue, si accoglie.</p>
+        <p class="generi-nav"><a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a> <a class="back-link" href="#genere-ritratti">← Ritratti</a> <a class="back-link" href="#genere-architettura">Architettura →</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-genere-architettura" hidden aria-labelledby="titolo-genere-architettura">
+  <div class="wrap">
+    <a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a>
+    <div class="recipe-page-head">
+      <p class="date">Pillole di fotografia · Generi fotografici</p>
+      <h2 id="titolo-genere-architettura" tabindex="-1">Architettura</h2>
+      <p>Edifici, chiese e interni.</p>
+    </div>
+    <article class="article">
+      <div class="article-body">
+        <h4 class="storia">Cos’è</h4>
+        <p>La fotografia di architettura racconta gli edifici: facciate, chiese, ponti, interni, dettagli di pietra e legno. Il suo problema classico sono le linee: i muri devono restare dritti e le verticali parallele, o l’edificio sembra cadere all’indietro.</p>
+        <h4 class="storia">Cosa serve</h4>
+        <p>Grandangoli per gli interni e le facciate da vicino, diaframma chiuso per la nitidezza da vicino a lontano e treppiede per gli interni bui. Per tenere le verticali dritte si tiene la macchina in bolla; gli obiettivi decentrabili (tilt-shift) nascono apposta per questo, ma anche correggere in post-produzione aiuta.</p>
+        <h4 class="storia">Consigli pratici</h4>
+        <ul class="generi-consigli">
+          <li>Fotografa le facciate con luce radente, mattina o sera: la pietra prende rilievo e le ombre disegnano i dettagli.</li>
+          <li>Negli interni cerca l’asse centrale: la simmetria di una navata è già mezza composizione.</li>
+          <li>Un dettaglio — un rosone, una capriata, una colonna — spesso racconta l’edificio più della vista intera.</li>
+        </ul>
+        <h4 class="storia">Nel blog</h4>
+        <p>Nel blog c’è la sezione <a href="#monumenti">Monumenti</a>, con la scheda della <a href="#monumento-san-cristoforo">chiesa di San Cristoforo a Lucca</a>.</p>
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p>Linee dritte, luce radente e un dettaglio che racconti il tutto.</p>
+        <p class="generi-nav"><a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a> <a class="back-link" href="#genere-naturalistica">← Naturalistica</a> <a class="back-link" href="#genere-still-life">Still life →</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-genere-still-life" hidden aria-labelledby="titolo-genere-still-life">
+  <div class="wrap">
+    <a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a>
+    <div class="recipe-page-head">
+      <p class="date">Pillole di fotografia · Generi fotografici</p>
+      <h2 id="titolo-genere-still-life" tabindex="-1">Still life</h2>
+      <p>Oggetti e nature morte.</p>
+    </div>
+    <article class="article">
+      <div class="article-body">
+        <h4 class="storia">Cos’è</h4>
+        <p>Lo still life — la natura morta — compone oggetti fermi: frutta, bottiglie, fiori recisi, attrezzi, cose di casa. È il genere più controllabile di tutti: il soggetto non scappa, la luce la decidi tu e hai tutto il tempo di spostare un oggetto di un centimetro finché la scena non sta in piedi.</p>
+        <h4 class="storia">Cosa serve</h4>
+        <p>Un tavolo, uno sfondo semplice, una finestra come luce principale e focali medie (50–100 mm). Treppiede e tempi lunghi non sono un problema, perché niente si muove: è il genere perfetto per imparare luce e composizione con calma, anche in casa.</p>
+        <h4 class="storia">Consigli pratici</h4>
+        <ul class="generi-consigli">
+          <li>Una sola luce laterale crea volume e ombre morbide: comincia da lì prima di aggiungere altro.</li>
+          <li>Pochi oggetti, ben distanziati: il vuoto intorno fa respirare la composizione.</li>
+          <li>Prova il bianco e nero: senza colori si vedono subito forme, texture e contrasti.</li>
+        </ul>
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p>Pochi oggetti, una luce, tutto il tempo: la calma è la tecnica.</p>
+        <p class="generi-nav"><a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a> <a class="back-link" href="#genere-architettura">← Architettura</a> <a class="back-link" href="#genere-sport">Sport →</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-genere-sport" hidden aria-labelledby="titolo-genere-sport">
+  <div class="wrap">
+    <a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a>
+    <div class="recipe-page-head">
+      <p class="date">Pillole di fotografia · Generi fotografici</p>
+      <h2 id="titolo-genere-sport" tabindex="-1">Sport</h2>
+      <p>Azione, velocità e attimo decisivo.</p>
+    </div>
+    <article class="article">
+      <div class="article-body">
+        <h4 class="storia">Cos’è</h4>
+        <p>La fotografia sportiva ferma l’azione nel suo istante migliore: il salto, il tiro, il traguardo. È il genere dei tempi velocissimi e dell’anticipazione: quando vedi il momento, è già passato, quindi si scatta un attimo prima di quello che si vuole fermare.</p>
+        <h4 class="storia">Cosa serve</h4>
+        <p>Teleobiettivi luminosi per stare lontani dal campo, tempi da 1/1000 in su per congelare il movimento — la seconda pillola spiega come — messa a fuoco continua con inseguimento e raffica. Gli ISO si alzano senza paura: meglio un po’ di rumore che un’azione mossa.</p>
+        <h4 class="storia">Consigli pratici</h4>
+        <ul class="generi-consigli">
+          <li>Conosci lo sport: sapere dove l’azione si ripete — la curva, la porta, il canestro — vale più della raffica.</li>
+          <li>Cerca il volto e lo sforzo, non solo il gesto tecnico: l’emozione è la foto.</li>
+          <li>A volte il mosso voluto racconta la velocità meglio del congelato: prova il panning a 1/30–1/60 seguendo il soggetto.</li>
+        </ul>
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p>Anticipa, segui, scatta un attimo prima: l’azione non aspetta.</p>
+        <p class="generi-nav"><a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a> <a class="back-link" href="#genere-still-life">← Still life</a> <a class="back-link" href="#genere-reportage">Reportage e documentaria →</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-genere-reportage" hidden aria-labelledby="titolo-genere-reportage">
+  <div class="wrap">
+    <a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a>
+    <div class="recipe-page-head">
+      <p class="date">Pillole di fotografia · Generi fotografici</p>
+      <h2 id="titolo-genere-reportage" tabindex="-1">Reportage e documentaria</h2>
+      <p>Raccontare fatti, luoghi e persone.</p>
+    </div>
+    <article class="article">
+      <div class="article-body">
+        <h4 class="storia">Cos’è</h4>
+        <p>Il reportage racconta una storia vera con una serie di foto: un luogo, un mestiere, un evento, una comunità. La documentaria è sua sorella più lenta e profonda: stesso rispetto per la realtà, ma tempi lunghi e sguardo d’autore. In entrambi i casi le foto non si inventano: si testimonia.</p>
+        <h4 class="storia">Cosa serve</h4>
+        <p>Attrezzatura leggera e versatile — un grandangolo e un medio tele bastano — perché bisogna muoversi, stare dentro le situazioni e non intimidire le persone. Conta la sequenza: foto d’insieme, ritratti, dettagli e un finale, come i capitoli di un racconto.</p>
+        <h4 class="storia">Consigli pratici</h4>
+        <ul class="generi-consigli">
+          <li>Prima ascolta e fatti conoscere: le foto migliori arrivano quando la gente si dimentica di te.</li>
+          <li>Costruisci la serie pensando a chi la guarderà: dove siamo, chi sono, cosa fanno, cosa resta.</li>
+          <li>Didascalie oneste e precise: nomi, luoghi e date fanno parte del racconto quanto le immagini.</li>
+        </ul>
+        <h4 class="storia">Nel blog</h4>
+        <p>Nel blog lo spirito è quello del <a href="#diario">Diario</a>: esperienze raccontate in prima persona, foto e parole insieme.</p>
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p>Una foto testimonia, una serie racconta: la storia sta nella sequenza.</p>
+        <p class="generi-nav"><a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a> <a class="back-link" href="#genere-sport">← Sport</a> <a class="back-link" href="#genere-notturna">Notturna e astrofotografia →</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-genere-notturna" hidden aria-labelledby="titolo-genere-notturna">
+  <div class="wrap">
+    <a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a>
+    <div class="recipe-page-head">
+      <p class="date">Pillole di fotografia · Generi fotografici</p>
+      <h2 id="titolo-genere-notturna" tabindex="-1">Notturna e astrofotografia</h2>
+      <p>Stelle, Via Lattea e città di notte.</p>
+    </div>
+    <article class="article">
+      <div class="article-body">
+        <h4 class="storia">Cos’è</h4>
+        <p>La fotografia notturna lavora con la luce che resta dopo il tramonto: città illuminate, scie di fari, Luna e stelle. L’astrofotografia va oltre e fotografa il cielo profondo — Via Lattea, nebulose, galassie — oggetti così deboli che l’occhio non li vede e la macchina li raccoglie in lunghe pose.</p>
+        <h4 class="storia">Cosa serve</h4>
+        <p>Treppiede obbligatorio, obiettivo luminoso e grandangolare per la Via Lattea — il Samyang 14mm f/2.8 del blog è nato per questo — ISO alti e tempi calcolati per non far diventare le stelle strisce. Per nebulose e galassie servono inseguitori che seguono la rotazione della Terra.</p>
+        <h4 class="storia">Consigli pratici</h4>
+        <ul class="generi-consigli">
+          <li>Allontana l’inquinamento luminoso: più il cielo è buio, più stelle escono, senza trucchi.</li>
+          <li>Metti a fuoco su una stella luminosa ingrandendo l’immagine sul display: l’autofocus di notte non ce la fa.</li>
+          <li>Per la città di notte, l’ora blu subito dopo il tramonto equilibra cielo e luci accese.</li>
+        </ul>
+        <h4 class="storia">Nel blog</h4>
+        <p>Nel blog: le <a href="#pillole-astronomia">Pillole di astronomia</a> raccontano il cielo che questo genere fotografa.</p>
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p>Buio vero, treppiede fermo e pazienza: il cielo si lascia raccogliere.</p>
+        <p class="generi-nav"><a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a> <a class="back-link" href="#genere-reportage">← Reportage e documentaria</a> <a class="back-link" href="#genere-lunga-esposizione">Lunga esposizione →</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-genere-lunga-esposizione" hidden aria-labelledby="titolo-genere-lunga-esposizione">
+  <div class="wrap">
+    <a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a>
+    <div class="recipe-page-head">
+      <p class="date">Pillole di fotografia · Generi fotografici</p>
+      <h2 id="titolo-genere-lunga-esposizione" tabindex="-1">Lunga esposizione</h2>
+      <p>Acqua setosa e tempo che scorre.</p>
+    </div>
+    <article class="article">
+      <div class="article-body">
+        <h4 class="storia">Cos’è</h4>
+        <p>Nella lunga esposizione l’otturatore resta aperto secondi o minuti: ciò che è fermo resta nitido, ciò che si muove diventa seta, scia o fantasma. L’acqua si fa liscia, le nuvole corrono, le persone in piazza spariscono e restano solo gli edifici. È il tempo reso visibile.</p>
+        <h4 class="storia">Cosa serve</h4>
+        <p>Treppiede solido, ISO bassi, diaframma chiuso e, di giorno, filtri ND che scuriscono la scena come occhiali da sole per l’obiettivo, per allungare i tempi senza bruciare la foto. Nel blog i filtri graduati Lee servono anche a equilibrare cielo e terra. La seconda e l’ottava pillola spiegano tempi e tecnica.</p>
+        <h4 class="storia">Consigli pratici</h4>
+        <ul class="generi-consigli">
+          <li>Componi con elementi fermi e elementi in movimento: è il contrasto tra i due a fare la foto.</li>
+          <li>Scatta con telecomando o autoscatto e spegni lo stabilizzatore sul treppiede.</li>
+          <li>Prova tempi diversi sullo stesso soggetto: 2 secondi e 30 secondi raccontano due acque diverse.</li>
+        </ul>
+        <h4 class="storia">Nel blog</h4>
+        <p>Nel blog è l’ottava pillola di fotografia, e il mare di Boccadarno ne è l’esempio in copertina della quinta.</p>
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p>Fermo contro mosso: la lunga esposizione disegna il tempo.</p>
+        <p class="generi-nav"><a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a> <a class="back-link" href="#genere-notturna">← Notturna e astrofotografia</a> <a class="back-link" href="#genere-abstract-liquid-art">Abstract e Liquid Art →</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-genere-abstract-liquid-art" hidden aria-labelledby="titolo-genere-abstract-liquid-art">
+  <div class="wrap">
+    <a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a>
+    <div class="recipe-page-head">
+      <p class="date">Pillole di fotografia · Generi fotografici</p>
+      <h2 id="titolo-genere-abstract-liquid-art" tabindex="-1">Abstract e Liquid Art</h2>
+      <p>Forme, colori e gocce d’acqua.</p>
+    </div>
+    <article class="article">
+      <div class="article-body">
+        <h4 class="storia">Cos’è</h4>
+        <p>La fotografia astratta rinuncia a riconoscere il soggetto: restano forme, colori, linee e texture — un muro, una corteccia o un riflesso diventano un quadro. La Liquid Art è la sua cugina di laboratorio: gocce d’acqua o di latte che cadono, si scontrano e disegnano corone, veli e sculture che durano un millesimo di secondo.</p>
+        <h4 class="storia">Cosa serve</h4>
+        <p>Per l’astratto basta l’occhio: avvicinarsi, tagliare fuori il contesto, cercare pattern e contrasti. Per la Liquid Art servono flash veloci che congelano la goccia, un contagocce o una valvola a tempo, acqua colorata e tante prove: ogni scatto è un esperimento e la riuscita è in parte fortuna guidata.</p>
+        <h4 class="storia">Consigli pratici</h4>
+        <ul class="generi-consigli">
+          <li>Nell’astratto, riempi l’inquadratura: se si capisce cos’è, avvicinati ancora.</li>
+          <li>Nella Liquid Art la costanza vince: stessa altezza, stesso ritmo, e si cambia una cosa alla volta.</li>
+          <li>Colori complementari — blu e arancio, rosso e verde — danno energia immediata a forme semplici.</li>
+        </ul>
+        <h4 class="storia">Nel blog</h4>
+        <p>Nel blog: <a href="#liquid-art">Liquid Art</a> e <a href="#astratti-e-sogni">Astratti e sogni</a>.</p>
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p>Togli il soggetto e lascia forma e colore: l’occhio completa il resto.</p>
+        <p class="generi-nav"><a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a> <a class="back-link" href="#genere-lunga-esposizione">← Lunga esposizione</a> <a class="back-link" href="#genere-food">Food →</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-genere-food" hidden aria-labelledby="titolo-genere-food">
+  <div class="wrap">
+    <a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a>
+    <div class="recipe-page-head">
+      <p class="date">Pillole di fotografia · Generi fotografici</p>
+      <h2 id="titolo-genere-food" tabindex="-1">Food</h2>
+      <p>Cibo e ricette da assaggiare con gli occhi.</p>
+    </div>
+    <article class="article">
+      <div class="article-body">
+        <h4 class="storia">Cos’è</h4>
+        <p>La fotografia food ritrae il cibo in modo da farlo desiderare: piatti, ingredienti, mani che impastano, tavole apparecchiate. Vive tra ricettari, blog e pubblicità, e il suo segreto è semplice da dire e difficile da fare: il cibo deve sembrare appena fatto, fresco e vero.</p>
+        <h4 class="storia">Cosa serve</h4>
+        <p>Luce naturale da una finestra laterale, focali medie (50–100 mm) per non deformare il piatto, sfondi semplici e pochi oggetti di scena coerenti con la ricetta. Il treppiede aiuta a comporre con calma, ma il piatto va fotografato subito: il vapore e la lucentezza durano poco.</p>
+        <h4 class="storia">Consigli pratici</h4>
+        <ul class="generi-consigli">
+          <li>Fotografa appena impiattato: condimenti e salse si aggiungono all’ultimo istante per la lucentezza.</li>
+          <li>Dall’alto per tavole e ingredienti, a 45 gradi per i piatti con altezza, di lato per strati e consistenze.</li>
+          <li>Racconta anche la preparazione — mani, ingredienti, pentole — non solo il piatto finito.</li>
+        </ul>
+        <h4 class="storia">Nel blog</h4>
+        <p>Nel blog è la sezione <a href="#ricette">Ricette</a>, con liquori e confetture fatti in casa.</p>
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p>Luce di finestra, piatto appena fatto e pochi oggetti giusti: si assaggia con gli occhi.</p>
+        <p class="generi-nav"><a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a> <a class="back-link" href="#genere-abstract-liquid-art">← Abstract e Liquid Art</a> <a class="back-link" href="#genere-viaggio">Viaggio →</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-genere-viaggio" hidden aria-labelledby="titolo-genere-viaggio">
+  <div class="wrap">
+    <a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a>
+    <div class="recipe-page-head">
+      <p class="date">Pillole di fotografia · Generi fotografici</p>
+      <h2 id="titolo-genere-viaggio" tabindex="-1">Viaggio</h2>
+      <p>Luoghi visitati e strade percorse.</p>
+    </div>
+    <article class="article">
+      <div class="article-body">
+        <h4 class="storia">Cos’è</h4>
+        <p>La fotografia di viaggio è un diario per immagini: paesaggi, città, persone e dettagli dei luoghi visitati. Non è un genere tecnico ma di sguardo: mescola paesaggio, architettura, street e ritratto, e il suo valore cresce col tempo, quando le foto diventano memoria del viaggio.</p>
+        <h4 class="storia">Cosa serve</h4>
+        <p>Leggerezza prima di tutto: una macchina e uno o due obiettivi versatili, perché l’attrezzatura pesante resta in albergo. Batterie e schede di riserva, e l’abitudine di scaricare e ordinare le foto ogni sera, con nomi di luoghi e date scritti subito.</p>
+        <h4 class="storia">Consigli pratici</h4>
+        <ul class="generi-consigli">
+          <li>Alzati presto: luce bella e luoghi vuoti, prima che arrivino le folle.</li>
+          <li>Fotografa anche i dettagli e la vita quotidiana del posto, non solo il monumento famoso.</li>
+          <li>Nelle foto con persone del luogo, chiedi e ringrazia: un ritratto concesso vale più di dieci rubati.</li>
+        </ul>
+        <h4 class="storia">Nel blog</h4>
+        <p>Nel blog: <a href="#luoghi-visitati">Luoghi visitati</a>, dai paesi della Svizzera Pesciatina alla Scozia.</p>
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p>Leggero in spalla, presto in strada e nomi scritti subito: il viaggio resta.</p>
+        <p class="generi-nav"><a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a> <a class="back-link" href="#genere-food">← Food</a> <a class="back-link" href="#genere-moda">Moda →</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-genere-moda" hidden aria-labelledby="titolo-genere-moda">
+  <div class="wrap">
+    <a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a>
+    <div class="recipe-page-head">
+      <p class="date">Pillole di fotografia · Generi fotografici</p>
+      <h2 id="titolo-genere-moda" tabindex="-1">Moda</h2>
+      <p>Abiti, pose e messa in scena.</p>
+    </div>
+    <article class="article">
+      <div class="article-body">
+        <h4 class="storia">Cos’è</h4>
+        <p>La fotografia di moda mette in scena abiti e accessori: modelle e modelli, pose studiate, scenografie e luci da studio o location scelte come set. È un lavoro di squadra — stilista, truccatore, parrucchiere — dove la foto deve vendere un’idea di stile prima ancora che un vestito.</p>
+        <h4 class="storia">Cosa serve</h4>
+        <p>Luci controllate, focali medie e lunghe per slanciare la figura, direzione precisa delle pose e tanta preparazione: moodboard, abiti stirati, location provata. In esterno si cerca la luce giusta o la si costruisce con pannelli e flash.</p>
+        <h4 class="storia">Consigli pratici</h4>
+        <ul class="generi-consigli">
+          <li>La posa si costruisce: mani, mento e peso del corpo cambiano tutto, un centimetro alla volta.</li>
+          <li>Lo sfondo deve servire l’abito: colori e linee che non competano con il capo.</li>
+          <li>Scatta in serie sullo stesso set variando pose ed espressioni: la scelta finale si fa a tavolino.</li>
+        </ul>
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p>Abiti, luce e posa sono un’unica scena: si prepara tutto prima dello scatto.</p>
+        <p class="generi-nav"><a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a> <a class="back-link" href="#genere-viaggio">← Viaggio</a> <a class="back-link" href="#genere-fine-art">Fine art →</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-genere-fine-art" hidden aria-labelledby="titolo-genere-fine-art">
+  <div class="wrap">
+    <a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a>
+    <div class="recipe-page-head">
+      <p class="date">Pillole di fotografia · Generi fotografici</p>
+      <h2 id="titolo-genere-fine-art" tabindex="-1">Fine art</h2>
+      <p>La fotografia come opera d’arte.</p>
+    </div>
+    <article class="article">
+      <div class="article-body">
+        <h4 class="storia">Cos’è</h4>
+        <p>La fine art è la fotografia pensata come opera d’arte: non deve documentare né vendere, ma esprimere un’idea o un’emozione dell’autore. Serie coerenti, stampe curate, spesso bianco e nero o colori controllati: conta il progetto, più del singolo scatto fortunato.</p>
+        <h4 class="storia">Cosa serve</h4>
+        <p>Non serve attrezzatura speciale: serve un’idea chiara e la costanza di svilupparla in una serie. La stampa fine art — carte pregiate, inchiostri pigmentati, cornici sobrie — è parte dell’opera, e la post-produzione diventa interpretazione, come la camera oscura di una volta.</p>
+        <h4 class="storia">Consigli pratici</h4>
+        <ul class="generi-consigli">
+          <li>Lavora per progetti: un tema, uno stile, una serie di immagini che si parlano tra loro.</li>
+          <li>Togli tutto ciò che non serve all’idea: nella fine art il vuoto è un elemento, non un errore.</li>
+          <li>Stampa le foto che contano: una serie vista su carta si giudica diversamente che a schermo.</li>
+        </ul>
+        <h4 class="storia">Nel blog</h4>
+        <p>Nel blog lo spirito si avvicina nelle sezioni <a href="#astratti-e-sogni">Astratti e sogni</a> e <a href="#liquid-art">Liquid Art</a>.</p>
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p>Un’idea, una serie, una stampa curata: la foto diventa opera.</p>
+        <p class="generi-nav"><a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a> <a class="back-link" href="#genere-moda">← Moda</a> <a class="back-link" href="#genere-minimalista">Minimalista →</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-genere-minimalista" hidden aria-labelledby="titolo-genere-minimalista">
+  <div class="wrap">
+    <a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a>
+    <div class="recipe-page-head">
+      <p class="date">Pillole di fotografia · Generi fotografici</p>
+      <h2 id="titolo-genere-minimalista" tabindex="-1">Minimalista</h2>
+      <p>Poco, ma detto bene.</p>
+    </div>
+    <article class="article">
+      <div class="article-body">
+        <h4 class="storia">Cos’è</h4>
+        <p>La fotografia minimalista dice molto con pochissimo: un soggetto solo, tanto spazio vuoto, pochi colori e linee pulite. Il vuoto non è assenza: è ciò che fa risaltare l’unica cosa presente — un albero nella nebbia, una barca sul mare calmo, una finestra su un muro.</p>
+        <h4 class="storia">Cosa serve</h4>
+        <p>Niente di speciale nell’attrezzatura: conta l’occhio che taglia. Focali lunghe per isolare, oppure grandangoli per dare aria al soggetto; esposizione curata perché con pochi elementi ogni tono si vede. Nebbia, neve, cielo e acqua sono i grandi alleati: cancellano il superfluo da soli.</p>
+        <h4 class="storia">Consigli pratici</h4>
+        <ul class="generi-consigli">
+          <li>Chiediti cosa puoi togliere: se un elemento non serve, spostati o stringi l’inquadratura finché sparisce.</li>
+          <li>Posiziona il soggetto fuori centro e lascia che lo spazio vuoto lo faccia respirare.</li>
+          <li>Cerca superfici uniformi — cielo, acqua, muro — come fondo: il soggetto ci si disegna sopra.</li>
+        </ul>
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p>Un soggetto, tanto vuoto, niente di troppo: poco detto bene.</p>
+        <p class="generi-nav"><a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a> <a class="back-link" href="#genere-fine-art">← Fine art</a> <a class="back-link" href="#genere-infrarosso">Infrarosso →</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-genere-infrarosso" hidden aria-labelledby="titolo-genere-infrarosso">
+  <div class="wrap">
+    <a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a>
+    <div class="recipe-page-head">
+      <p class="date">Pillole di fotografia · Generi fotografici</p>
+      <h2 id="titolo-genere-infrarosso" tabindex="-1">Infrarosso</h2>
+      <p>La luce che l’occhio non vede.</p>
+    </div>
+    <article class="article">
+      <div class="article-body">
+        <h4 class="storia">Cos’è</h4>
+        <p>La fotografia a infrarosso registra la luce oltre il rosso, invisibile ai nostri occhi. Il risultato è un mondo rovesciato: il fogliame diventa bianco e luminoso come neve, il cielo si fa scuro quasi nero, l’acqua quasi nera. È lo stesso paesaggio, ma visto con occhi diversi — un po’ come il telescopio Webb delle Pillole di astronomia, che guarda l’universo proprio nell’infrarosso.</p>
+        <h4 class="storia">Cosa serve</h4>
+        <p>Un filtro infrarosso davanti all’obiettivo blocca la luce visibile e lascia passare solo l’infrarosso: i tempi diventano lunghissimi e serve il treppiede. In alternativa si modifica il sensore togliendo il filtro interno, e si scatta a mano libera. La messa a fuoco si sposta leggermente: molti obiettivi hanno un segno rosso apposta.</p>
+        <h4 class="storia">Consigli pratici</h4>
+        <ul class="generi-consigli">
+          <li>Sole pieno e tanto verde: è la clorofilla a riflettere l’infrarosso e a far brillare le foglie.</li>
+          <li>Bilancia il bianco sul fogliame e poi, al computer, scambia i canali rosso e blu per i cieli azzurri classici.</li>
+          <li>Prova anche il bianco e nero infrarosso: alberi bianchi su cielo nero, effetto quasi lunare.</li>
+        </ul>
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p>Foglie bianche e cieli neri: l’infrarosso mostra il paesaggio nascosto.</p>
+        <p class="generi-nav"><a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a> <a class="back-link" href="#genere-minimalista">← Minimalista</a> <a class="back-link" href="#genere-stenopeica-solargrafia">Stenopeica e solargrafia →</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-genere-stenopeica-solargrafia" hidden aria-labelledby="titolo-genere-stenopeica-solargrafia">
+  <div class="wrap">
+    <a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a>
+    <div class="recipe-page-head">
+      <p class="date">Pillole di fotografia · Generi fotografici</p>
+      <h2 id="titolo-genere-stenopeica-solargrafia" tabindex="-1">Stenopeica e solargrafia</h2>
+      <p>Un foro, una lattina, mesi di Sole.</p>
+    </div>
+    <article class="article">
+      <div class="article-body">
+        <h4 class="storia">Cos’è</h4>
+        <p>La fotografia stenopeica è la più antica e semplice: niente obiettivo, solo un foro minuscolo in una scatola buia. La luce che passa dal foro disegna l’immagine, morbida e con tutto a fuoco da vicino a lontano. La solargrafia è la sua impresa estrema: una lattina con un foro e carta fotografica dentro, lasciata fuori per mesi, registra le strisce del Sole giorno dopo giorno, dal solstizio al solstizio.</p>
+        <h4 class="storia">Cosa serve</h4>
+        <p>Una scatola o una lattina a tenuta di luce, un foro fatto con un ago su lamina sottile, carta fotografica o pellicola e tempi lunghissimi: secondi o minuti per la stenopeica, mesi per la solargrafia. Si può anche usare un tappo stenopeico sulla reflex, come quello tra gli accessori del blog.</p>
+        <h4 class="storia">Consigli pratici</h4>
+        <ul class="generi-consigli">
+          <li>Foro più piccolo, immagine più nitida ma tempi più lunghi: è un equilibrio da provare e annotare.</li>
+          <li>Per la solargrafia fissa bene la lattina rivolta a sud e dimenticala per mesi: la pazienza è la tecnica.</li>
+          <li>Segna ogni prova — foro, tempo, luce — su una scheda: senza appunti, ogni scatto ricomincia da zero.</li>
+        </ul>
+        <h4 class="storia">Nel blog</h4>
+        <p>Nel blog: la sezione <a href="#foto-stenopeica">Foto stenopeica</a> e la pillola della solargrafia nelle <a href="#pillole-astronomia">Pillole di astronomia</a>, con la guida per costruirsi la lattina.</p>
+        <h4 class="storia">Il trucco in poche righe</h4>
+        <p>Un foro e tanta pazienza: la fotografia ridotta alla sua essenza.</p>
+        <p class="generi-nav"><a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a> <a class="back-link" href="#genere-infrarosso">← Infrarosso</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
 <main class="recipe-page" id="pagina-monumento-san-cristoforo" hidden aria-labelledby="titolo-san-cristoforo">
   <div class="wrap">
     <a class="back-link" href="#monumenti">← Torna ai monumenti</a>
@@ -10457,6 +11527,27 @@
     '#diario-musica-li-conosci': document.getElementById('pagina-diario-musica-li-conosci'),
     '#diario-serie-tv': document.getElementById('pagina-diario-serie-tv'),
     '#pillole-astronomia': document.getElementById('pagina-pillole-astronomia'),
+    '#pillole-fotografia': document.getElementById('pagina-pillole-fotografia'),
+    '#genere-paesaggi': document.getElementById('pagina-genere-paesaggi'),
+    '#genere-macro': document.getElementById('pagina-genere-macro'),
+    '#genere-street': document.getElementById('pagina-genere-street'),
+    '#genere-nudo': document.getElementById('pagina-genere-nudo'),
+    '#genere-ritratti': document.getElementById('pagina-genere-ritratti'),
+    '#genere-naturalistica': document.getElementById('pagina-genere-naturalistica'),
+    '#genere-architettura': document.getElementById('pagina-genere-architettura'),
+    '#genere-still-life': document.getElementById('pagina-genere-still-life'),
+    '#genere-sport': document.getElementById('pagina-genere-sport'),
+    '#genere-reportage': document.getElementById('pagina-genere-reportage'),
+    '#genere-notturna': document.getElementById('pagina-genere-notturna'),
+    '#genere-lunga-esposizione': document.getElementById('pagina-genere-lunga-esposizione'),
+    '#genere-abstract-liquid-art': document.getElementById('pagina-genere-abstract-liquid-art'),
+    '#genere-food': document.getElementById('pagina-genere-food'),
+    '#genere-viaggio': document.getElementById('pagina-genere-viaggio'),
+    '#genere-moda': document.getElementById('pagina-genere-moda'),
+    '#genere-fine-art': document.getElementById('pagina-genere-fine-art'),
+    '#genere-minimalista': document.getElementById('pagina-genere-minimalista'),
+    '#genere-infrarosso': document.getElementById('pagina-genere-infrarosso'),
+    '#genere-stenopeica-solargrafia': document.getElementById('pagina-genere-stenopeica-solargrafia'),
     '#diario-link-fotografia': document.getElementById('pagina-diario-link-fotografia'),
     '#diario-altri-link-preferiti': document.getElementById('pagina-diario-altri-link-preferiti'),
     '#monumento-san-cristoforo': document.getElementById('pagina-monumento-san-cristoforo')
@@ -10470,6 +11561,10 @@
     if (temiArchivio) page = recipePages['#album'];
     var linkSection = linkSections.indexOf(window.location.hash) !== -1;
     if (linkSection) page = recipePages['#diario-link-fotografia'];
+    // La lista dei generi: si rientra nelle Pillole di fotografia
+    // con la decima pillola già aperta sulla lista della spesa
+    var generiLista = window.location.hash === '#generi-fotografici';
+    if (generiLista) page = recipePages['#pillole-fotografia'];
     Object.keys(recipePages).forEach(function(k){ recipePages[k].hidden = recipePages[k] !== page; });
     homeView.hidden = !!page;
     if (page && linkSection) {
@@ -10479,14 +11574,21 @@
         if (focusHeading) sectionTarget.focus({preventScroll:true});
       }
     } else if (page) {
-      // Ogni volta che si entra nelle Pillole, le tredici pillole sono
-      // richiuse: si vedono solo le copertine e i tasti per aprirle
-      if (page === recipePages['#pillole-astronomia']) chiudiTutteLePillole();
+      // Ogni volta che si entra nelle Pillole (astronomia o
+      // fotografia), sono tutte richiuse: si vedono solo le
+      // copertine e i tasti per aprirle
+      if (page === recipePages['#pillole-astronomia'] || page === recipePages['#pillole-fotografia']) chiudiTutteLePillole();
+      if (generiLista) {
+        setPillola(document.getElementById('pillola-foto-generi-pannello'), true);
+        var titoloGeneri = document.getElementById('titolo-pillola-foto-generi');
+        if (titoloGeneri) titoloGeneri.scrollIntoView({behavior: 'instant', block: 'start'});
+      } else {
       // I temi dell'archivio sono ora le cartelle della pagina Album
       window.scrollTo({top: 0, left: 0, behavior: 'instant'});
       if (focusHeading) {
         var h = page.querySelector('h2');
         if (h) h.focus({preventScroll:true});
+      }
       }
     } else if (window.location.hash.length > 1) {
       // Sezioni della home (anche raggiunte dalle cartelle Album):
@@ -11046,12 +12148,12 @@
       if (d.close) d.close(); else d.removeAttribute('open');
     });
     var home = document.getElementById('home-view');
-    var pillole = document.getElementById('pagina-pillole-astronomia');
+    var pillole = document.getElementById(window.location.hash === '#pillole-fotografia' ? 'pagina-pillole-fotografia' : 'pagina-pillole-astronomia');
     var anyPageVisible = false;
     document.querySelectorAll('.recipe-page').forEach(function(p){
       if (!p.hidden) anyPageVisible = true;
     });
-    if (window.location.hash === '#pillole-astronomia' && pillole && pillole.hidden) {
+    if ((window.location.hash === '#pillole-astronomia' || window.location.hash === '#pillole-fotografia') && pillole && pillole.hidden) {
       document.querySelectorAll('.recipe-page').forEach(function(p){ p.hidden = p !== pillole; });
       if (home) home.hidden = true;
     } else if (home && home.hidden && !anyPageVisible) {

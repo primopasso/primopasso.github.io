@@ -12222,65 +12222,23 @@
 <script id="contatore-visite-script">
 (function(){
   // Contatore visite visibile: chiede a GoatCounter il totale
-  // delle visite e lo mostra nella copertina della home.
-  // Perché il numero vero compaia, nelle impostazioni del sito su
-  // GoatCounter va abilitato «Allow adding visitor counts on your
-  // website» (di default è spento): finché è spento, o se il
-  // conteggio non arriva, il contatore resta nascosto.
+  // delle visite in JSON e lo mostra nella copertina della home.
+  // Nelle impostazioni del sito su GoatCounter deve essere abilitato
+  // «Allow adding visitor counts on your website»: se è spento, o se
+  // il conteggio non arriva, il contatore resta nascosto (mai un
+  // numero di esempio). Le risposte sono in cache fino a 4 ore.
   var box = document.getElementById('contatore-visite');
   if (!box) return;
   var numero = document.getElementById('contatore-numero');
-  var finito = false;
-  function nascondi(){
-    if (finito) return;
-    finito = true;
-    box.style.display = 'none';
-  }
-  function mostraVero(){
-    if (finito) return;
-    finito = true;
-    numero.hidden = true;
-    box.style.display = 'flex';
-  }
-  // Cerca l'elemento aggiunto da GoatCounter dentro il contatore:
-  // se contiene un numero è il totale vero, altrimenti lo nasconde
-  function cercaNumeroVero(){
-    var figli = box.children;
-    for (var i = 0; i < figli.length; i++) {
-      var el = figli[i];
-      if (el.id === 'contatore-numero' || el.classList.contains('contatore-etichetta') ||
-          el.classList.contains('contatore-icona')) continue;
-      if (el.tagName === 'IMG' || /\d/.test(el.textContent || '')) {
-        mostraVero();
-        return true;
-      }
-      el.style.display = 'none';
-    }
-    return false;
-  }
-  // count.js si carica in modo asincrono: si aspetta che sia pronto
-  var tentativi = 0;
-  var attesa = setInterval(function(){
-    tentativi++;
-    if (window.goatcounter && typeof window.goatcounter.visit_count === 'function') {
-      clearInterval(attesa);
-      try {
-        window.goatcounter.visit_count({append: '#contatore-visite', path: 'TOTAL', no_branding: true});
-      } catch (err) {
-        nascondi();
-        return;
-      }
-      var trascorso = 0;
-      var controllo = setInterval(function(){
-        trascorso += 250;
-        if (cercaNumeroVero()) { clearInterval(controllo); return; }
-        if (trascorso >= 6000) { clearInterval(controllo); nascondi(); }
-      }, 250);
-    } else if (tentativi >= 40) {
-      clearInterval(attesa);
-      nascondi();
-    }
-  }, 200);
+  fetch('https://dalprimopasso.goatcounter.com/counter/TOTAL.json')
+    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(dati){
+      var totale = dati && dati.count;
+      if (!totale || !/\d/.test(String(totale))) return;
+      numero.textContent = totale;
+      box.style.display = 'flex';
+    })
+    .catch(function(){ /* contatore nascosto */ });
 })();
 </script>
 </body>

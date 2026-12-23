@@ -614,6 +614,25 @@
   footer{padding:26px 0 40px;color:var(--muted);font-size:.92rem}
   footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
   footer strong{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.25rem;color:var(--ink)}
+  /* Contatore visite visibile (anteprima), in copertina sotto i
+     tasti: per toglierlo basta cancellare questo blocco, il div
+     #contatore-visite nella copertina e lo script
+     #contatore-visite-script in fondo alla pagina */
+  .contatore-visite{
+    display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;
+    width:fit-content;max-width:100%;margin:20px 0 0;padding:8px 18px;
+    background:rgba(10,24,16,.45);border:1px solid rgba(255,255,255,.4);border-radius:999px;
+    color:#fff;font-size:.92rem;
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  }
+  .contatore-visite + .hero-caption{margin-top:14px}
+  .contatore-icona{width:19px;height:19px;fill:none;stroke:#ffdf9e;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .contatore-etichetta{font-weight:600}
+  .contatore-numero{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.35rem;font-weight:700;color:#ffdf9e;line-height:1}
+  .contatore-nota{font-style:italic;font-size:.85rem;color:rgba(255,255,255,.85)}
+  /* Elemento aggiunto da GoatCounter col numero vero */
+  .contatore-visite > div{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.35rem;font-weight:700;color:#ffdf9e;line-height:1.1}
+  .contatore-visite > div a{color:inherit;text-decoration:none}
 
   /* ---------- Lightbox a tutto schermo: pinch, trascinamento, doppio tocco ---------- */
   :root{--sat:env(safe-area-inset-top,0px)}
@@ -754,6 +773,14 @@
     <div class="hero-cta">
       <a class="btn btn-solid" href="#album">Apri gli album</a>
       <a class="btn btn-ghost" href="#ricette">L’ultima esperienza</a>
+    </div>
+    <!-- Contatore visite visibile: il numero vero arriva da
+         GoatCounter (script in fondo alla pagina); finché non arriva
+         il contatore resta nascosto -->
+    <div class="contatore-visite" id="contatore-visite" aria-live="polite" style="display:none">
+      <svg class="contatore-icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>
+      <span class="contatore-etichetta">Visite al blog</span>
+      <span class="contatore-numero" id="contatore-numero">…</span>
     </div>
     <p class="hero-caption" id="hero-caption">In copertina: Calafuria in controluce, al tramonto tra gli scogli.</p>
   </div>
@@ -12192,5 +12219,69 @@
 })();
 </script>
 <script data-goatcounter="https://dalprimopasso.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script id="contatore-visite-script">
+(function(){
+  // Contatore visite visibile: chiede a GoatCounter il totale
+  // delle visite e lo mostra nella copertina della home.
+  // Perché il numero vero compaia, nelle impostazioni del sito su
+  // GoatCounter va abilitato «Allow adding visitor counts on your
+  // website» (di default è spento): finché è spento, o se il
+  // conteggio non arriva, il contatore resta nascosto.
+  var box = document.getElementById('contatore-visite');
+  if (!box) return;
+  var numero = document.getElementById('contatore-numero');
+  var finito = false;
+  function nascondi(){
+    if (finito) return;
+    finito = true;
+    box.style.display = 'none';
+  }
+  function mostraVero(){
+    if (finito) return;
+    finito = true;
+    numero.hidden = true;
+    box.style.display = 'flex';
+  }
+  // Cerca l'elemento aggiunto da GoatCounter dentro il contatore:
+  // se contiene un numero è il totale vero, altrimenti lo nasconde
+  function cercaNumeroVero(){
+    var figli = box.children;
+    for (var i = 0; i < figli.length; i++) {
+      var el = figli[i];
+      if (el.id === 'contatore-numero' || el.classList.contains('contatore-etichetta') ||
+          el.classList.contains('contatore-icona')) continue;
+      if (el.tagName === 'IMG' || /\d/.test(el.textContent || '')) {
+        mostraVero();
+        return true;
+      }
+      el.style.display = 'none';
+    }
+    return false;
+  }
+  // count.js si carica in modo asincrono: si aspetta che sia pronto
+  var tentativi = 0;
+  var attesa = setInterval(function(){
+    tentativi++;
+    if (window.goatcounter && typeof window.goatcounter.visit_count === 'function') {
+      clearInterval(attesa);
+      try {
+        window.goatcounter.visit_count({append: '#contatore-visite', path: 'TOTAL', no_branding: true});
+      } catch (err) {
+        nascondi();
+        return;
+      }
+      var trascorso = 0;
+      var controllo = setInterval(function(){
+        trascorso += 250;
+        if (cercaNumeroVero()) { clearInterval(controllo); return; }
+        if (trascorso >= 6000) { clearInterval(controllo); nascondi(); }
+      }, 250);
+    } else if (tentativi >= 40) {
+      clearInterval(attesa);
+      nascondi();
+    }
+  }, 200);
+})();
+</script>
 </body>
 </html>

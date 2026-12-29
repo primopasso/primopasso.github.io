@@ -599,6 +599,77 @@
     .monument-grid .wide{grid-column:span 2}
   }
 
+  /* «Ogni chiesa una storia»: pagina a se' con indice in testa,
+     caratteri grandi e pulsanti facili da toccare sul telefono.
+     Ogni chiesa si apre da sola, senza altre cose in mezzo. */
+  .chiese-page .back-link,.chiese-scheda .back-link{
+    min-height:56px;padding:12px 22px;border-width:2px;font-size:1.1rem;
+  }
+  .chiese-head{max-width:52rem;margin-bottom:30px}
+  .chiese-kicker{
+    margin:0 0 8px;color:var(--accent);font-size:1rem;font-weight:800;
+    letter-spacing:.14em;text-transform:uppercase;
+  }
+  .chiese-head h2{
+    margin:0 0 14px;color:var(--ink);font-weight:700;
+    font-size:clamp(2.7rem,11vw,4.4rem);line-height:1;
+  }
+  .chiese-head h2:focus{outline:none}
+  .chiese-intro{margin:0 0 12px;color:var(--ink);font-size:1.22rem;line-height:1.55}
+  .chiese-istruzione{margin:0;color:var(--ink);font-size:1.15rem;line-height:1.5}
+  .chiese-indice{max-width:52rem}
+  .chiese-indice h3{
+    margin:0 0 14px;font-family:"Source Sans 3",system-ui,sans-serif;
+    font-size:1.5rem;font-weight:800;line-height:1.2;
+  }
+  .chiese-indice ul{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+  .chiese-indice a{
+    display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center;
+    min-height:72px;padding:16px 20px;background:var(--surface);
+    border:2px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+    color:var(--ink);text-decoration:none;
+  }
+  .chiese-indice a:hover,.chiese-indice a:focus-visible{border-color:var(--accent)}
+  .chiese-indice a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .chiese-nome{font-size:1.35rem;font-weight:800;line-height:1.2}
+  .chiese-luogo{grid-column:1;color:var(--muted);font-size:1.05rem;line-height:1.35}
+  .chiese-freccia{grid-column:2;grid-row:1 / span 2;color:var(--accent);font-size:1.9rem;font-weight:800;line-height:1}
+  .chiese-scheda .recipe-page-head{max-width:52rem}
+  .chiese-scheda .recipe-page-head .date{font-size:1rem;margin-bottom:8px}
+  .chiese-scheda .recipe-page-head h2{
+    font-weight:700;font-size:clamp(2.6rem,10vw,4.2rem);line-height:1;
+  }
+  .chiese-scheda .recipe-page-head p{color:var(--ink);font-size:1.2rem;line-height:1.65}
+  .chiesa-facciata{
+    max-width:52rem;margin:0 0 28px;overflow:hidden;background:var(--surface);
+    border:1px solid var(--line);border-radius:calc(var(--radius) + 6px);box-shadow:var(--shadow);
+  }
+  .chiesa-facciata img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 28%}
+  .chiesa-facciata figcaption{padding:14px 18px 16px;color:var(--ink);font-size:1.05rem;line-height:1.45}
+  .chiesa-facciata figcaption span{display:block;color:var(--muted);font-size:1rem}
+  .chiese-scheda .article-body{font-size:1.13rem;line-height:1.72}
+  .chiese-scheda .article-body p{margin-bottom:18px}
+  .chiese-scheda .article-body h4.storia{font-size:2rem;margin-top:32px}
+  .chiese-scheda .monument-facts dt{font-size:.95rem}
+  .chiese-scheda .monument-facts dd{font-size:1.08rem;line-height:1.5}
+  .chiese-scheda .credit{color:var(--muted);font-size:1rem;line-height:1.55}
+  .chiese-scheda .recipe-photos h4{font-size:2rem}
+  .chiese-scheda .monument-grid{grid-template-columns:1fr 1fr;gap:18px}
+  .chiese-scheda .recipe-photo figcaption{padding:14px 18px 16px}
+  .chiese-scheda .recipe-photo figcaption strong{font-size:1.5rem}
+  .chiese-scheda .recipe-photo figcaption span{color:var(--muted);font-size:1.02rem;line-height:1.45}
+  @media (max-width:820px){
+    .chiese-intro{font-size:1.18rem}
+    .chiese-indice a{min-height:76px;padding:16px 18px}
+    .chiese-nome{font-size:1.3rem}
+    .chiesa-facciata img{aspect-ratio:4/5}
+    .chiese-scheda .article-body{padding:22px 18px 24px}
+    .chiese-scheda .recipe-photos{padding:0 18px 24px}
+    .chiese-scheda .monument-grid{grid-template-columns:1fr;gap:16px}
+    .chiese-scheda .monument-grid .wide{grid-column:span 1}
+    .chiese-scheda .monument-grid .wide img{aspect-ratio:4/3}
+  }
+
   .diary{list-style:none;margin:0;padding:0;position:relative}
   .diary::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:var(--line)}
   .diary li{position:relative;padding:0 0 26px 44px}
@@ -743,7 +814,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.2 5 7.8 4.4 4.5 4.7v13.6c3.3-.3 5.7.3 7.5 1.8 1.8-1.5 4.2-2.1 7.5-1.8V4.7c-3.3-.3-5.7.3-7.5 1.8Z"/><path d="M12 6.5v13.6"/></svg>
       <span class="nav-label" aria-hidden="true">Diario</span>
     </a>
-    <a href="#monumenti" aria-label="Ogni chiesa una storia">
+    <a href="#ogni-chiesa-una-storia" aria-label="Ogni chiesa una storia">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20h17M5 20v-9M9.7 20v-9M14.3 20v-9M19 20v-9M3 11h18M12 3.5 3 8.5h18L12 3.5Z"/></svg>
       <span class="nav-label" aria-hidden="true">Ogni chiesa una storia</span>
     </a>
@@ -4931,28 +5002,6 @@
     </div>
   </section>
 
-  <section id="monumenti" aria-labelledby="titolo-monumenti">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker">Reportage</p>
-        <h2 id="titolo-monumenti">Ogni chiesa una storia</h2>
-        <p>Chiese incontrate camminando, nella mia zona e oltre: le foto e la storia che si portano dietro. Tocca la foto di una chiesa per aprire la sua scheda.</p>
-      </div>
-
-      <div class="recipe-cards">
-        <a class="recipe-card" href="#monumento-san-cristoforo" aria-label="Apri la scheda: Chiesa di San Cristoforo a Lucca">
-          <span class="frame"><img src="assets/san-cristoforo-facciata.jpg" alt="Facciata della chiesa di San Cristoforo a Lucca in via Fillungo: marmo bianco a fasce scure, grande rosone trecentesco e portale strombato a fasce bianche e nere" width="593" height="800" loading="lazy" style="object-position:center 28%"></span>
-          <div class="recipe-card-body">
-            <p class="date">Lucca · Via Fillungo</p>
-            <h3>Chiesa di San Cristoforo</h3>
-            <p>Una chiesa romanica nel cuore di Lucca, chiusa al culto e diventata sacrario dei caduti: oggi accoglie mostre ed eventi culturali.</p>
-            <p class="card-credit">Foto di copertina: Joanbanjo, CC BY-SA 3.0, via Wikimedia Commons</p>
-            <p class="recipe-card-open">Apri la pagina →</p>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
 
   <section id="diario" aria-labelledby="titolo-diario">
     <div class="wrap">
@@ -11118,7 +11167,7 @@
           <li>Un dettaglio — un rosone, una capriata, una colonna — spesso racconta l’edificio più della vista intera.</li>
         </ul>
         <h4 class="storia">Nel blog</h4>
-        <p>Nel blog c’è la sezione <a href="#monumenti">Ogni chiesa una storia</a>, con la scheda della <a href="#monumento-san-cristoforo">chiesa di San Cristoforo a Lucca</a>.</p>
+        <p>Nel blog c’è la sezione <a href="#ogni-chiesa-una-storia">Ogni chiesa una storia</a>, con la scheda della <a href="#monumento-san-cristoforo">chiesa di San Cristoforo a Lucca</a>.</p>
         <h4 class="storia">Il trucco in poche righe</h4>
         <p>Linee dritte, luce radente e un dettaglio che racconti il tutto.</p>
         <p class="generi-nav"><a class="back-link" href="#generi-fotografici">← Torna alla lista dei generi</a> <a class="back-link" href="#genere-naturalistica">← Naturalistica</a> <a class="back-link" href="#genere-still-life">Still life →</a></p>
@@ -11572,14 +11621,39 @@
   </div>
 </main>
 
-<main class="recipe-page" id="pagina-monumento-san-cristoforo" hidden aria-labelledby="titolo-san-cristoforo">
+<main class="recipe-page chiese-page" id="pagina-ogni-chiesa-una-storia" hidden aria-labelledby="titolo-monumenti">
   <div class="wrap">
-    <a class="back-link" href="#monumenti">← Torna a Ogni chiesa una storia</a>
+    <a class="back-link" href="#inizio">← Torna alla copertina</a>
+    <div class="chiese-head">
+      <p class="chiese-kicker">Reportage</p>
+      <h2 id="titolo-monumenti" tabindex="-1">Ogni chiesa una storia</h2>
+      <p class="chiese-intro">Le chiese della mia zona e quelle incontrate camminando, una alla volta: le foto e la storia che si portano dietro.</p>
+      <p class="chiese-istruzione"><strong>Tocca il nome di una chiesa</strong> per aprire la sua pagina.</p>
+    </div>
+    <nav class="chiese-indice" aria-label="Indice delle chiese">
+      <h3>Le chiese</h3>
+      <ul>
+        <!-- Per aggiungere una chiesa: una nuova riga qui con nome e luogo,
+             che porta alla sua pagina a se' (come San Cristoforo qui sotto).
+             Quando saranno tante, raggrupparle per paese in questo indice. -->
+        <li><a href="#monumento-san-cristoforo"><span class="chiese-nome">Chiesa di San Cristoforo</span><span class="chiese-luogo">Lucca · Via Fillungo</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+
+<main class="recipe-page chiese-scheda" id="pagina-monumento-san-cristoforo" hidden aria-labelledby="titolo-san-cristoforo">
+  <div class="wrap">
+    <a class="back-link" href="#ogni-chiesa-una-storia">← Torna a Ogni chiesa una storia</a>
     <div class="recipe-page-head">
       <p class="date">Lucca · Via Fillungo</p>
       <h2 id="titolo-san-cristoforo" tabindex="-1">Chiesa di San Cristoforo</h2>
       <p>Da fuori è una chiesa romanica sulla via principale del centro storico. Da dentro, come mostrano queste foto, è uno spazio di pietra nuda: tre navate, capriate di legno, un grande rosone — e nessun altare in uso, perché <strong>non è più una chiesa di culto</strong>.</p>
     </div>
+    <figure class="chiesa-facciata">
+      <img src="assets/san-cristoforo-facciata.jpg" alt="Facciata della chiesa di San Cristoforo a Lucca in via Fillungo: marmo bianco a fasce scure, grande rosone trecentesco e portale strombato a fasce bianche e nere" width="593" height="800" loading="lazy">
+      <figcaption>La facciata su via Fillungo<span>Foto: Joanbanjo, CC BY-SA 3.0, via Wikimedia Commons</span></figcaption>
+    </figure>
     <article class="article">
       <div class="article-body">
         <h4 class="storia">Le origini</h4>
@@ -12031,6 +12105,8 @@
     '#genere-stenopeica-solargrafia': document.getElementById('pagina-genere-stenopeica-solargrafia'),
     '#diario-link-fotografia': document.getElementById('pagina-diario-link-fotografia'),
     '#diario-altri-link-preferiti': document.getElementById('pagina-diario-altri-link-preferiti'),
+    '#ogni-chiesa-una-storia': document.getElementById('pagina-ogni-chiesa-una-storia'),
+    '#monumenti': document.getElementById('pagina-ogni-chiesa-una-storia'),
     '#monumento-san-cristoforo': document.getElementById('pagina-monumento-san-cristoforo')
   };
   // Sezioni interne all'articolo dei link di fotografia: l'indice in cima

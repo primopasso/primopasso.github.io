@@ -624,16 +624,20 @@
   }
   .chiese-indice ul{display:grid;gap:12px;margin:0;padding:0;list-style:none}
   .chiese-indice a{
-    display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center;
+    display:grid;grid-template-columns:auto 1fr auto;column-gap:16px;align-items:center;
     min-height:72px;padding:16px 20px;background:var(--surface);
     border:2px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
     color:var(--ink);text-decoration:none;
   }
   .chiese-indice a:hover,.chiese-indice a:focus-visible{border-color:var(--accent)}
   .chiese-indice a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-  .chiese-nome{font-size:1.35rem;font-weight:800;line-height:1.2}
-  .chiese-luogo{grid-column:1;color:var(--muted);font-size:1.05rem;line-height:1.35}
-  .chiese-freccia{grid-column:2;grid-row:1 / span 2;color:var(--accent);font-size:1.9rem;font-weight:800;line-height:1}
+  .chiese-miniatura{
+    grid-row:1 / span 2;width:64px;height:64px;object-fit:cover;
+    border-radius:12px;border:1px solid var(--line);
+  }
+  .chiese-nome{grid-column:2;font-size:1.35rem;font-weight:800;line-height:1.2}
+  .chiese-luogo{grid-column:2;color:var(--muted);font-size:1.05rem;line-height:1.35}
+  .chiese-freccia{grid-column:3;grid-row:1 / span 2;color:var(--accent);font-size:1.9rem;font-weight:800;line-height:1}
   .chiese-scheda .recipe-page-head{max-width:52rem}
   .chiese-scheda .recipe-page-head .date{font-size:1rem;margin-bottom:8px}
   .chiese-scheda .recipe-page-head h2{
@@ -662,6 +666,7 @@
     .chiese-intro{font-size:1.18rem}
     .chiese-indice a{min-height:76px;padding:16px 18px}
     .chiese-nome{font-size:1.3rem}
+    .chiese-miniatura{width:56px;height:56px}
     .chiesa-facciata img{aspect-ratio:4/5}
     .chiese-scheda .article-body{padding:22px 18px 24px}
     .chiese-scheda .recipe-photos{padding:0 18px 24px}
@@ -11633,10 +11638,10 @@
     <nav class="chiese-indice" aria-label="Indice delle chiese">
       <h3>Le chiese</h3>
       <ul>
-        <!-- Per aggiungere una chiesa: una nuova riga qui nel formato
-             nome della chiesa / luogo (provincia), per esempio
+        <!-- Per aggiungere una chiesa: una nuova riga qui con foto piccola,
+             nome della chiesa e luogo (provincia), per esempio
              San Giusto / Porcari (Lucca), che porta alla sua pagina a se'. -->
-        <li><a href="#monumento-san-cristoforo"><span class="chiese-nome">Chiesa di San Cristoforo</span><span class="chiese-luogo">Lucca (Lucca)</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+        <li><a href="#monumento-san-cristoforo"><img class="chiese-miniatura" src="assets/san-cristoforo-facciata.jpg" alt="" width="593" height="800" loading="lazy"><span class="chiese-nome">Chiesa di San Cristoforo</span><span class="chiese-luogo">Lucca (Lucca)</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
       </ul>
     </nav>
   </div>

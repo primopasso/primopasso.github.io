@@ -809,7 +809,15 @@
     min-height:48px;margin-top:22px;padding:10px 22px;border-radius:999px;border:0;
     background:var(--ink);color:var(--bg);font-weight:800;
   }
-.novita-box{background:#fff3cd;border:2px solid #d4a017;border-radius:12px;padding:12px 16px}
+
+  /* Home a se': indice delle sezioni, link preferiti, contatto */
+  .home-sezioni{padding:10px 0 6px}
+  .home-sezioni .chiese-indice{max-width:none}
+  .home-preferiti{padding:26px 0 6px}
+  .contatto-email{margin-top:22px;font-size:1.08rem}
+  .contatto-email a{color:var(--accent);font-weight:800}
+  footer a{color:var(--accent);font-weight:700}
+  .novita-box{background:#fff3cd;border:2px solid #d4a017;border-radius:12px;padding:12px 16px}
 </style>
 </head>
 <body>
@@ -905,12 +913,87 @@
     </div>
   </section>
 
-  <section id="fotografie" aria-labelledby="titolo-foto">
+    <section class="home-sezioni" aria-labelledby="titolo-sezioni-home">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Il blog</p>
+        <h2 id="titolo-sezioni-home">Scegli dove andare</h2>
+        <p>Ogni parte del blog ha la sua pagina: tocca un nome e si apre solo quella, senza scorrere all’infinito.</p>
+      </div>
+      <nav class="chiese-indice" aria-label="Sezioni del blog">
+        <ul>
+          <li><a href="#album"><img class="chiese-miniatura" src="assets/calafuria.jpg" alt="" loading="lazy"><span class="chiese-nome">Fotografie</span><span class="chiese-luogo">Gli album: libellule, farfalle, orchidee, paesaggi e le altre sezioni</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#diario"><img class="chiese-miniatura" src="assets/pitaya-frutto-del-drago-copertina.jpg" alt="" loading="lazy"><span class="chiese-nome">Diario</span><span class="chiese-luogo">Talee, attrezzatura, artisti, film, musica e serie che amo</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#ogni-chiesa-una-storia"><img class="chiese-miniatura" src="assets/immacolata-cavanis-facciata.jpg" alt="" loading="lazy"><span class="chiese-nome">Ogni chiesa una storia</span><span class="chiese-luogo">Le chiese della mia zona, una scheda per chiesa</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#luoghi-visitati"><img class="chiese-miniatura" src="assets/svizzera-pesciatina-cartelli-copertina.jpg" alt="" loading="lazy"><span class="chiese-nome">Luoghi visitati</span><span class="chiese-luogo">Paesi e vallate incontrati camminando</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#ricette"><img class="chiese-miniatura" src="assets/confettura-corbezzoli-vasetti.jpg" alt="" loading="lazy"><span class="chiese-nome">Ricette</span><span class="chiese-luogo">Liquori, confetture e sciroppi, con ingredienti e procedimento</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillole-astronomia"><img class="chiese-miniatura" src="assets/sole-bianco-copertina.jpg" alt="" loading="lazy"><span class="chiese-nome">Pillole di astronomia</span><span class="chiese-luogo">Ventuno pillole: tocca un titolo e si apre solo quella</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillole-fotografia"><img class="chiese-miniatura" src="assets/pillola-foto-composizione-copertina.jpg" alt="" loading="lazy"><span class="chiese-nome">Pillole di fotografia</span><span class="chiese-luogo">Tredici pillole: consigli e trucchi, una pagina per pillola</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="home-preferiti" aria-labelledby="titolo-link-preferiti-home">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Link preferiti</p>
+        <h2 id="titolo-link-preferiti-home">I miei link preferiti</h2>
+      </div>
+      <div class="recipe-cards">
+<a class="recipe-card" href="#diario-link-fotografia" aria-label="Apri l’articolo del diario: I miei link di fotografia">
+          <span class="frame"><img src="assets/link-fotografia-puzzle.png" alt="Puzzle di quattro pezzi colorati incastrati, uno per sito: photo4u, Flickr, fotocommunity e Fortunato Photography" width="1600" height="1200" loading="lazy"></span>
+          <div class="recipe-card-body">
+            <p class="date">Diario · Link preferiti</p>
+            <h3>I miei link di fotografia</h3>
+            <p>Undici siti di fotografia che frequento volentieri, divisi per genere: fotografi paesaggisti, gruppi fotografici, fotografi naturalisti e altri generi in arrivo.</p>
+            <p class="recipe-card-open">Apri l’articolo →</p>
+          </div>
+        </a>
+<a class="recipe-card" href="#diario-altri-link-preferiti" aria-label="Apri l’articolo del diario: ... altri link preferiti">
+          <span class="frame"><img src="assets/link-preferiti-puzzle.webp" alt="Puzzle di quattro pezzi colorati incastrati, con le icone di un collegamento, un globo, un segnalibro con stella e un cuore" width="1792" height="1344" loading="lazy"></span>
+          <div class="recipe-card-body">
+            <p class="date">Diario · Link preferiti</p>
+            <h3>... altri link preferiti</h3>
+            <p>Gli altri siti che frequento volentieri, oltre a quelli di fotografia. Lista in costruzione: i link arrivano piano piano.</p>
+            <p class="recipe-card-open">Apri l’articolo →</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="closing">
+    <div class="wrap">
+      <blockquote class="quote">
+        «Un viaggio di mille miglia inizia dal primo passo.»
+        <cite>— Laozi</cite>
+      </blockquote>
+      <p>Questo blog è il primo passo. I prossimi saranno altre foto, altre ricette e altre esperienze, una alla volta.</p>
+      <a class="btn btn-solid" href="https://flickr.com/photos/54747557@N03" target="_blank" rel="noopener">Continua nell’archivio Flickr ↗</a>
+      <p class="contatto-email">Vuoi scrivermi? <a href="mailto:simonegaina@gmail.com">simonegaina@gmail.com</a></p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><strong>".... dal primo passo"</strong> · Tra luce e natura: foto, ricette ed esperienze</span>
+    <span>Foto naturalistiche dall’archivio personale</span>
+    <span>Contatto: <a href="mailto:simonegaina@gmail.com">simonegaina@gmail.com</a></span>
+  </div>
+</footer>
+
+</div>
+
+<main class="recipe-page" id="pagina-fotografie" hidden aria-labelledby="titolo-foto">
+  <div class="wrap"><a class="back-link" href="#album">← Torna agli album</a></div>
+<section id="fotografie" aria-labelledby="titolo-foto">
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker">Fotografie</p>
         <h2 id="titolo-foto">Tra luce e natura</h2>
-        <p>Tutte le sezioni di fotografia, qui in fila: libellule, bruchi, orchidee, farfalle e falene, paesaggi e le altre, scelte dall’archivio personale — dalle <em>Melitaea didyma</em> e <em>Sympetrum fonscolombii</em> nella rugiada all’isola di Skye, al Castello del Boccale e a Firenze di notte. Tocca una sezione per aprirla, una foto per vederla grande: sotto ogni farfalla, bruco, orchidea e paesaggio trovi il pulsante «Scheda», con nome, come riconoscerlo e curiosità.</p>
+        <p>Le libellule e i paesaggi, qui in fila: libellule, bruchi, orchidee, farfalle e falene, paesaggi e le altre, scelte dall’archivio personale — dalle <em>Melitaea didyma</em> e <em>Sympetrum fonscolombii</em> nella rugiada all’isola di Skye, al Castello del Boccale e a Firenze di notte. Tocca una sezione per aprirla, una foto per vederla grande: sotto ogni farfalla, bruco, orchidea e paesaggio trovi il pulsante «Scheda», con nome, come riconoscerlo e curiosità.</p>
       </div>
 
       <div class="filters" role="group" aria-label="Tutte le sezioni di fotografia">
@@ -1690,8 +1773,11 @@
       <p class="gallery-note">Questi sono solo i primi passi: nell’archivio Flickr ci sono 751 fotografie in 12 album.</p>
     </div>
   </section>
+</main>
 
-  <section id="liquid-art" aria-labelledby="titolo-liquid-art">
+<main class="recipe-page" id="pagina-liquid-art" hidden aria-labelledby="titolo-liquid-art">
+  <div class="wrap"><a class="back-link" href="#album">← Torna agli album</a></div>
+<section id="liquid-art" aria-labelledby="titolo-liquid-art">
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker">Liquid Art</p>
@@ -1758,8 +1844,11 @@
       </div>
     </div>
   </section>
+</main>
 
-  <section id="orchidee" aria-labelledby="titolo-orchidee">
+<main class="recipe-page" id="pagina-orchidee" hidden aria-labelledby="titolo-orchidee">
+  <div class="wrap"><a class="back-link" href="#album">← Torna agli album</a></div>
+<section id="orchidee" aria-labelledby="titolo-orchidee">
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker">Orchidee</p>
@@ -2015,8 +2104,11 @@
       </div>
     </div>
   </section>
+</main>
 
-  <section id="bruchi" aria-labelledby="titolo-bruchi">
+<main class="recipe-page" id="pagina-bruchi" hidden aria-labelledby="titolo-bruchi">
+  <div class="wrap"><a class="back-link" href="#album">← Torna agli album</a></div>
+<section id="bruchi" aria-labelledby="titolo-bruchi">
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker">Bruchi</p>
@@ -2236,8 +2328,11 @@
       </div>
     </div>
   </section>
+</main>
 
-  <section id="altri-insetti" aria-labelledby="titolo-altri-insetti">
+<main class="recipe-page" id="pagina-altri-insetti" hidden aria-labelledby="titolo-altri-insetti">
+  <div class="wrap"><a class="back-link" href="#album">← Torna agli album</a></div>
+<section id="altri-insetti" aria-labelledby="titolo-altri-insetti">
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker">Altri insetti</p>
@@ -2415,8 +2510,11 @@
       </div>
     </div>
   </section>
+</main>
 
-  <section id="astratti-e-sogni" aria-labelledby="titolo-astratti-e-sogni">
+<main class="recipe-page" id="pagina-astratti-e-sogni" hidden aria-labelledby="titolo-astratti-e-sogni">
+  <div class="wrap"><a class="back-link" href="#album">← Torna agli album</a></div>
+<section id="astratti-e-sogni" aria-labelledby="titolo-astratti-e-sogni">
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker">Astratti e sogni</p>
@@ -2559,8 +2657,11 @@
       </div>
     </div>
   </section>
+</main>
 
-  <section id="farfalle-e-falene" aria-labelledby="titolo-farfalle-e-falene">
+<main class="recipe-page" id="pagina-farfalle-e-falene" hidden aria-labelledby="titolo-farfalle-e-falene">
+  <div class="wrap"><a class="back-link" href="#album">← Torna agli album</a></div>
+<section id="farfalle-e-falene" aria-labelledby="titolo-farfalle-e-falene">
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker">Farfalle e falene</p>
@@ -3242,8 +3343,11 @@
       </div>
     </div>
   </section>
+</main>
 
-  <section id="lucca-comics" aria-labelledby="titolo-lucca-comics">
+<main class="recipe-page" id="pagina-lucca-comics" hidden aria-labelledby="titolo-lucca-comics">
+  <div class="wrap"><a class="back-link" href="#album">← Torna agli album</a></div>
+<section id="lucca-comics" aria-labelledby="titolo-lucca-comics">
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker">Lucca Comics</p>
@@ -4779,8 +4883,11 @@
       </div>
     </div>
   </section>
+</main>
 
-  <section id="cava-filettole" aria-labelledby="titolo-cava-filettole">
+<main class="recipe-page" id="pagina-cava-filettole" hidden aria-labelledby="titolo-cava-filettole">
+  <div class="wrap"><a class="back-link" href="#album">← Torna agli album</a></div>
+<section id="cava-filettole" aria-labelledby="titolo-cava-filettole">
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker">Cava abbandonata di Filettole</p>
@@ -4951,8 +5058,11 @@
       </div>
     </div>
   </section>
+</main>
 
-  <section id="foto-stenopeica" aria-labelledby="titolo-foto-stenopeica">
+<main class="recipe-page" id="pagina-foto-stenopeica" hidden aria-labelledby="titolo-foto-stenopeica">
+  <div class="wrap"><a class="back-link" href="#album">← Torna agli album</a></div>
+<section id="foto-stenopeica" aria-labelledby="titolo-foto-stenopeica">
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker">Foto stenopeica</p>
@@ -4969,8 +5079,11 @@
       </div>
     </div>
   </section>
+</main>
 
-  <section id="ricette" aria-labelledby="titolo-ricette">
+<main class="recipe-page" id="pagina-ricette" hidden aria-labelledby="titolo-ricette">
+  <div class="wrap"><a class="back-link" href="#inizio">← Torna alla home</a></div>
+<section id="ricette" aria-labelledby="titolo-ricette">
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker">Ricette ed esperienze</p>
@@ -5021,9 +5134,11 @@
       </div>
     </div>
   </section>
+</main>
 
-
-  <section id="diario" aria-labelledby="titolo-diario">
+<main class="recipe-page" id="pagina-diario" hidden aria-labelledby="titolo-diario">
+  <div class="wrap"><a class="back-link" href="#inizio">← Torna alla home</a></div>
+<section id="diario" aria-labelledby="titolo-diario">
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker">Diario</p>
@@ -5182,27 +5297,7 @@
       </ol>
     </div>
   </section>
-
-  <div class="closing">
-    <div class="wrap">
-      <blockquote class="quote">
-        «Un viaggio di mille miglia inizia dal primo passo.»
-        <cite>— Laozi</cite>
-      </blockquote>
-      <p>Questo blog è il primo passo. I prossimi saranno altre foto, altre ricette e altre esperienze, una alla volta.</p>
-      <a class="btn btn-solid" href="https://flickr.com/photos/54747557@N03" target="_blank" rel="noopener">Continua nell’archivio Flickr ↗</a>
-    </div>
-  </div>
 </main>
-
-<footer>
-  <div class="wrap">
-    <span><strong>".... dal primo passo"</strong> · Tra luce e natura: foto, ricette ed esperienze</span>
-    <span>Foto naturalistiche dall’archivio personale</span>
-  </div>
-</footer>
-
-</div>
 
 <main class="recipe-page album-page" id="pagina-album" hidden aria-labelledby="titolo-album-pagina">
   <div class="wrap">
@@ -9542,11 +9637,43 @@
     <div class="recipe-page-head">
       <p class="date">Astronomia · Ventuno pillole da aprire</p>
       <h2 id="titolo-pillole-astronomia" tabindex="-1">Pillole di astronomia</h2>
-      <p class="novita-box"><strong>✨ Novità</strong> — L’ultima pillola aggiunta: <a href="#titolo-pillola-sole-bianco">Il Sole non è giallo: è bianco</a>, in fondo alla pagina.</p>
+      <p class="novita-box"><strong>✨ Novità</strong> — L’ultima pillola aggiunta: <a href="#pillola-sole-bianco">Il Sole non è giallo: è bianco</a>: tocca il nome nell’elenco per aprirla.</p>
     </div>
+        <p>Tocca un titolo: si apre solo quella pillola, nella sua pagina.</p>
+    <nav class="chiese-indice" aria-label="Elenco delle pillole di astronomia">
+      <ul>
+          <li><a href="#pillola-nancy"><img class="chiese-miniatura" src="assets/roman-copertina.jpg" alt="" loading="lazy"><span class="chiese-nome">Il telescopio Nancy Grace Roman</span><span class="chiese-luogo">Prima pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-voyager"><img class="chiese-miniatura" src="assets/voyager-1.jpg" alt="" loading="lazy"><span class="chiese-nome">La sonda Voyager 1</span><span class="chiese-luogo">Seconda pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-andromeda"><img class="chiese-miniatura" src="assets/andromeda-copertina.jpg" alt="" loading="lazy"><span class="chiese-nome">Andromeda viene verso di noi</span><span class="chiese-luogo">Terza pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-luna"><img class="chiese-miniatura" src="assets/luna-earthset-artemis.jpg" alt="" loading="lazy"><span class="chiese-nome">La Luna 🌙</span><span class="chiese-luogo">Quarta pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-telescopi"><img class="chiese-miniatura" src="assets/telescopi-webb-copertina.jpg" alt="" loading="lazy"><span class="chiese-nome">Quanti telescopi nello spazio? 🔭</span><span class="chiese-luogo">Quinta pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-materia-oscura"><img class="chiese-miniatura" src="assets/materia-oscura-copertina.jpg" alt="" loading="lazy"><span class="chiese-nome">Cos’è la materia oscura?</span><span class="chiese-luogo">Sesta pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-carena"><img class="chiese-miniatura" src="assets/carina-webb-copertina.jpg" alt="" loading="lazy"><span class="chiese-nome">La Nebulosa della Carena: foto vera, colori inventati</span><span class="chiese-luogo">Settima pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-nane"><img class="chiese-miniatura" src="assets/nane-copertina-anello.jpg" alt="" loading="lazy"><span class="chiese-nome">Nana bianca, nana rossa e le altre: che differenza c’è?</span><span class="chiese-luogo">Ottava pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-buchi-neri"><img class="chiese-miniatura" src="assets/buchi-neri-copertina-m87.jpg" alt="" loading="lazy"><span class="chiese-nome">I buchi neri: cosa sono davvero?</span><span class="chiese-luogo">Nona pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-anno-luce"><img class="chiese-miniatura" src="assets/anno-luce-copertina-andromeda.jpg" alt="" loading="lazy"><span class="chiese-nome">L’anno luce: guardare il cielo è guardare il passato</span><span class="chiese-luogo">Decima pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-solargrafia"><img class="chiese-miniatura" src="assets/solargrafia-copertina.jpg" alt="" loading="lazy"><span class="chiese-nome">La solargrafia: 354 giorni di Sole in una foto sola</span><span class="chiese-luogo">Undicesima pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-superluna"><img class="chiese-miniatura" src="assets/luna-piena.jpg" alt="" loading="lazy"><span class="chiese-nome">La superluna della Vigilia 🌕</span><span class="chiese-luogo">Dodicesima pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-gaia"><img class="chiese-miniatura" src="assets/via-lattea-montagne.jpg" alt="" loading="lazy"><span class="chiese-nome">Gaia e la mappa della Via Lattea ✨</span><span class="chiese-luogo">Tredicesima pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-hubble-compleanno"><img class="chiese-miniatura" src="assets/telescopi-hubble.jpg" alt="" loading="lazy"><span class="chiese-nome">Cosa ha visto Hubble il giorno del tuo compleanno?</span><span class="chiese-luogo">Quattordicesima pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-matusalemme"><img class="chiese-miniatura" src="assets/matusalemme-m4-copertina.jpg" alt="" loading="lazy"><span class="chiese-nome">Matusalemme, il pianeta più antico conosciuto</span><span class="chiese-luogo">Quindicesima pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-scontro-andromeda"><img class="chiese-miniatura" src="assets/andromeda-scontro-copertina.jpg" alt="" loading="lazy"><span class="chiese-nome">Lo scontro con Andromeda non è più certo</span><span class="chiese-luogo">Sedicesima pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-stella-polare"><img class="chiese-miniatura" src="assets/stella-polare-copertina.jpg" alt="" loading="lazy"><span class="chiese-nome">La Stella Polare, la stella che non si muove</span><span class="chiese-luogo">Diciassettesima pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-eventi-2027"><img class="chiese-miniatura" src="assets/eventi-astronomici-2027-copertina.jpg" alt="" loading="lazy"><span class="chiese-nome">Gli eventi astronomici del 2027</span><span class="chiese-luogo">Diciottesima pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-anno-oro-spazio"><img class="chiese-miniatura" src="assets/luna-earthset-artemis.jpg" alt="" loading="lazy"><span class="chiese-nome">Il 2026, anno d’oro per lo spazio</span><span class="chiese-luogo">Diciannovesima pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-buco-nero-bianco"><img class="chiese-miniatura" src="assets/buchi-neri-sagittarius.jpg" alt="" loading="lazy"><span class="chiese-nome">Buco nero e buco bianco: la differenza</span><span class="chiese-luogo">Ventesima pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-sole-bianco"><img class="chiese-miniatura" src="assets/sole-bianco-copertina.jpg" alt="" loading="lazy"><span class="chiese-nome">Il Sole non è giallo: è bianco</span><span class="chiese-luogo">Ventunesima pillola 💊 · ✨ Novità</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-pillola-nancy" hidden aria-labelledby="titolo-pillola-nancy">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a>
     <article class="article">
       <div class="article-body">
-        <section class="pillola" aria-labelledby="titolo-pillola-nancy">
+<section class="pillola" aria-labelledby="titolo-pillola-nancy">
         <p class="pillola-num">Prima pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-nancy"><a href="https://science.nasa.gov/mission/roman-space-telescope/first-images/" target="_blank" rel="noopener">Il telescopio Nancy Grace Roman</a></h3>
         <figure class="link-cover roman-cover">
@@ -9692,8 +9819,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-nancy-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-nancy-pannello" aria-label="Chiudi la pillola del telescopio Nancy Grace Roman e torna alla copertina">Chiudi la pillola</button></p>
         </div>
         </section>
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a></p>
+  </div>
+</main>
 
-        <section class="pillola" aria-labelledby="titolo-pillola-voyager">
+<main class="recipe-page" id="pagina-pillola-voyager" hidden aria-labelledby="titolo-pillola-voyager">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-voyager">
         <p class="pillola-num">Seconda pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-voyager"><a href="https://science.nasa.gov/mission/voyager/voyager-1/" target="_blank" rel="noopener">La sonda Voyager 1</a></h3>
         <figure class="link-cover voyager-cover">
@@ -9729,8 +9866,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-voyager-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-voyager-pannello" aria-label="Chiudi la pillola della sonda Voyager 1 e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a></p>
+  </div>
+</main>
 
-        <section class="pillola" aria-labelledby="titolo-pillola-andromeda">
+<main class="recipe-page" id="pagina-pillola-andromeda" hidden aria-labelledby="titolo-pillola-andromeda">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-andromeda">
         <p class="pillola-num">Terza pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-andromeda"><a href="https://science.nasa.gov/missions/hubble/nasas-hubble-shows-milky-way-is-destined-for-head-on-collision/" target="_blank" rel="noopener">Andromeda viene verso di noi</a></h3>
         <figure class="link-cover andromeda-cover">
@@ -9796,8 +9943,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-andromeda-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-andromeda-pannello" aria-label="Chiudi la pillola di Andromeda e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a></p>
+  </div>
+</main>
 
-        <section class="pillola" aria-labelledby="titolo-pillola-luna">
+<main class="recipe-page" id="pagina-pillola-luna" hidden aria-labelledby="titolo-pillola-luna">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-luna">
         <p class="pillola-num">Quarta pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-luna"><a href="https://science.nasa.gov/moon/facts" target="_blank" rel="noopener">La Luna 🌙</a></h3>
         <figure class="link-cover luna-cover">
@@ -9879,8 +10036,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-luna-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-luna-pannello" aria-label="Chiudi la pillola della Luna e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a></p>
+  </div>
+</main>
 
-        <section class="pillola" aria-labelledby="titolo-pillola-telescopi">
+<main class="recipe-page" id="pagina-pillola-telescopi" hidden aria-labelledby="titolo-pillola-telescopi">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-telescopi">
         <p class="pillola-num">Quinta pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-telescopi"><a href="https://en.wikipedia.org/wiki/List_of_space_telescopes" target="_blank" rel="noopener">Quanti telescopi nello spazio? 🔭</a></h3>
         <figure class="link-cover telescopi-cover">
@@ -10097,8 +10264,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-telescopi-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-telescopi-pannello" aria-label="Chiudi la pillola dei telescopi spaziali e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a></p>
+  </div>
+</main>
 
-        <section class="pillola" aria-labelledby="titolo-pillola-materia-oscura">
+<main class="recipe-page" id="pagina-pillola-materia-oscura" hidden aria-labelledby="titolo-pillola-materia-oscura">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-materia-oscura">
         <p class="pillola-num">Sesta pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-materia-oscura"><a href="https://science.nasa.gov/universe/overview/building-blocks" target="_blank" rel="noopener">Cos’è la materia oscura?</a></h3>
         <figure class="link-cover materia-oscura-cover">
@@ -10176,8 +10353,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-materia-oscura-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-materia-oscura-pannello" aria-label="Chiudi la pillola della materia oscura e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a></p>
+  </div>
+</main>
 
-        <section class="pillola" aria-labelledby="titolo-pillola-carena">
+<main class="recipe-page" id="pagina-pillola-carena" hidden aria-labelledby="titolo-pillola-carena">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-carena">
         <p class="pillola-num">Settima pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-carena"><a href="https://science.nasa.gov/asset/webb/cosmic-cliffs-in-the-carina-nebula-nircam-and-miri-composite-image" target="_blank" rel="noopener">La Nebulosa della Carena: foto vera, colori inventati</a></h3>
         <figure class="link-cover carina-cover">
@@ -10253,7 +10440,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-carena-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-carena-pannello" aria-label="Chiudi la pillola della Nebulosa della Carena e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
-        <section class="pillola" aria-labelledby="titolo-pillola-nane">
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a></p>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-pillola-nane" hidden aria-labelledby="titolo-pillola-nane">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-nane">
         <p class="pillola-num">Ottava pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-nane"><a href="https://science.nasa.gov/universe/stars/types" target="_blank" rel="noopener">Nana bianca, nana rossa e le altre: che differenza c’è?</a></h3>
         <figure class="link-cover nane-cover">
@@ -10394,7 +10592,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-nane-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-nane-pannello" aria-label="Chiudi la pillola delle nane e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
-        <section class="pillola" aria-labelledby="titolo-pillola-buchi-neri">
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a></p>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-pillola-buchi-neri" hidden aria-labelledby="titolo-pillola-buchi-neri">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-buchi-neri">
         <p class="pillola-num">Nona pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-buchi-neri"><a href="https://science.nasa.gov/mission/hubble/science/universe-uncovered/hubble-black-holes/" target="_blank" rel="noopener">I buchi neri: cosa sono davvero?</a></h3>
         <figure class="link-cover buchi-neri-cover">
@@ -10517,7 +10726,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-buchi-neri-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-buchi-neri-pannello" aria-label="Chiudi la pillola dei buchi neri e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
-        <section class="pillola" aria-labelledby="titolo-pillola-anno-luce">
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a></p>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-pillola-anno-luce" hidden aria-labelledby="titolo-pillola-anno-luce">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-anno-luce">
         <p class="pillola-num">Decima pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-anno-luce"><a href="https://science.nasa.gov/exoplanets/what-is-a-light-year/" target="_blank" rel="noopener">L’anno luce: guardare il cielo è guardare il passato</a></h3>
         <figure class="link-cover anno-luce-cover">
@@ -10638,8 +10858,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-anno-luce-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-anno-luce-pannello" aria-label="Chiudi la pillola dell’anno luce e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a></p>
+  </div>
+</main>
 
-        <section class="pillola" aria-labelledby="titolo-pillola-solargrafia">
+<main class="recipe-page" id="pagina-pillola-solargrafia" hidden aria-labelledby="titolo-pillola-solargrafia">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-solargrafia">
         <p class="pillola-num">Undicesima pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-solargrafia"><a href="https://science.nasa.gov/image-article/apod-2026-december-19-pinhole-panorama-solargraph/" target="_blank" rel="noopener">La solargrafia: 354 giorni di Sole in una foto sola</a></h3>
         <figure class="link-cover solargrafia-cover">
@@ -10770,7 +11000,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-solargrafia-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-solargrafia-pannello" aria-label="Chiudi la pillola della solargrafia e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
-        <section class="pillola" aria-labelledby="titolo-pillola-superluna">
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a></p>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-pillola-superluna" hidden aria-labelledby="titolo-pillola-superluna">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-superluna">
         <p class="pillola-num">Dodicesima pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-superluna"><a href="https://www.facebook.com/share/v/1J6uFBwuKy/" target="_blank" rel="noopener">La superluna della Vigilia 🌕</a></h3>
         <figure class="link-cover superluna-cover">
@@ -10824,7 +11065,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-superluna-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-superluna-pannello" aria-label="Chiudi la pillola della superluna della Vigilia e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
-        <section class="pillola" aria-labelledby="titolo-pillola-gaia">
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a></p>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-pillola-gaia" hidden aria-labelledby="titolo-pillola-gaia">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-gaia">
         <p class="pillola-num">Tredicesima pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-gaia"><a href="https://www.facebook.com/share/v/1KQCLPrx6q/" target="_blank" rel="noopener">Gaia e la mappa della Via Lattea ✨</a></h3>
         <figure class="link-cover gaia-cover">
@@ -10878,7 +11130,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-gaia-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-gaia-pannello" aria-label="Chiudi la pillola di Gaia e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
-        <section class="pillola" aria-labelledby="titolo-pillola-hubble-compleanno">
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a></p>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-pillola-hubble-compleanno" hidden aria-labelledby="titolo-pillola-hubble-compleanno">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-hubble-compleanno">
         <p class="pillola-num">Quattordicesima pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-hubble-compleanno"><a href="https://science.nasa.gov/specials/apps/what-did-hubble-see-on-your-birthday/" target="_blank" rel="noopener">Cosa ha visto Hubble il giorno del tuo compleanno?</a></h3>
         <figure class="link-cover hubble-compleanno-cover">
@@ -10923,7 +11186,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-hubble-compleanno-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-hubble-compleanno-pannello" aria-label="Chiudi la pillola di Hubble e il compleanno e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
-        <section class="pillola" aria-labelledby="titolo-pillola-matusalemme">
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a></p>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-pillola-matusalemme" hidden aria-labelledby="titolo-pillola-matusalemme">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-matusalemme">
         <p class="pillola-num">Quindicesima pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-matusalemme">Matusalemme, il pianeta più antico conosciuto</h3>
         <figure class="link-cover matusalemme-cover">
@@ -10950,7 +11224,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-matusalemme-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-matusalemme-pannello" aria-label="Chiudi la pillola di Matusalemme e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
-        <section class="pillola" aria-labelledby="titolo-pillola-scontro-andromeda">
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a></p>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-pillola-scontro-andromeda" hidden aria-labelledby="titolo-pillola-scontro-andromeda">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-scontro-andromeda">
         <p class="pillola-num">Sedicesima pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-scontro-andromeda">Lo scontro con Andromeda non è più certo</h3>
         <figure class="link-cover andromeda-scontro-cover">
@@ -10978,7 +11263,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-scontro-andromeda-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-scontro-andromeda-pannello" aria-label="Chiudi la pillola sullo scontro con Andromeda e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
-        <section class="pillola" aria-labelledby="titolo-pillola-stella-polare">
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a></p>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-pillola-stella-polare" hidden aria-labelledby="titolo-pillola-stella-polare">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-stella-polare">
         <p class="pillola-num">Diciassettesima pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-stella-polare">La Stella Polare, la stella che non si muove</h3>
         <figure class="link-cover stella-polare-cover">
@@ -11007,7 +11303,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-stella-polare-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-stella-polare-pannello" aria-label="Chiudi la pillola sulla Stella Polare e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
-        <section class="pillola" aria-labelledby="titolo-pillola-eventi-2027">
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a></p>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-pillola-eventi-2027" hidden aria-labelledby="titolo-pillola-eventi-2027">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-eventi-2027">
         <p class="pillola-num">Diciottesima pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-eventi-2027">Gli eventi astronomici del 2027</h3>
         <figure class="link-cover eventi-2027-cover">
@@ -11040,7 +11347,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-eventi-2027-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-eventi-2027-pannello" aria-label="Chiudi la pillola sugli eventi astronomici del 2027 e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
-        <section class="pillola" aria-labelledby="titolo-pillola-anno-oro-spazio">
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a></p>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-pillola-anno-oro-spazio" hidden aria-labelledby="titolo-pillola-anno-oro-spazio">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-anno-oro-spazio">
         <p class="pillola-num">Diciannovesima pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-anno-oro-spazio">Il 2026, anno d’oro per lo spazio</h3>
         <figure class="link-cover anno-oro-spazio-cover">
@@ -11065,7 +11383,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-anno-oro-spazio-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-anno-oro-spazio-pannello" aria-label="Chiudi la pillola sul 2026 anno d’oro per lo spazio e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
-        <section class="pillola" aria-labelledby="titolo-pillola-buco-nero-bianco">
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a></p>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-pillola-buco-nero-bianco" hidden aria-labelledby="titolo-pillola-buco-nero-bianco">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-buco-nero-bianco">
         <p class="pillola-num">Ventesima pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-buco-nero-bianco">Buco nero e buco bianco: la differenza</h3>
         <figure class="link-cover buco-nero-bianco-cover">
@@ -11105,7 +11434,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-buco-nero-bianco-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-buco-nero-bianco-pannello" aria-label="Chiudi la pillola sulla differenza fra buco nero e buco bianco e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
-        <section class="pillola" aria-labelledby="titolo-pillola-sole-bianco">
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a></p>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-pillola-sole-bianco" hidden aria-labelledby="titolo-pillola-sole-bianco">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-sole-bianco">
         <p class="pillola-num">Ventunesima pillola 💊 · ✨ Novità</p>
         <h3 class="pillola-title" id="titolo-pillola-sole-bianco">Il Sole non è giallo: è bianco</h3>
         <figure class="link-cover sole-bianco-cover">
@@ -11132,6 +11472,7 @@
         </section>
       </div>
     </article>
+    <p><a class="back-link" href="#pillole-astronomia">← Torna all’elenco delle pillole di astronomia</a></p>
   </div>
 </main>
 
@@ -11142,11 +11483,35 @@
       <p class="date">Fotografia · Tredici pillole da aprire</p>
       <h2 id="titolo-pillole-fotografia" tabindex="-1">Pillole di fotografia</h2>
       <p>Consigli e trucchi di fotografia, una pillola alla volta: le cose che ho imparato sul campo, tra libellule all’alba, mare in lunga esposizione e primi piani macro. Ogni pillola si apre e si richiude da sola, come quelle di astronomia. La decima è la lista della spesa dei generi fotografici: venti voci, ognuna spiegata nella sua sottopagina. L’undicesima guarda ai grandi concorsi di paesaggio, la dodicesima spiega sensore full frame e APS-C, la tredicesima raccoglie otto regole di composizione. Le copertine e le foto dentro queste pillole non sono mie: sono fotografie libere di altri autori, con credito e licenza sotto ogni immagine.</p>
-      <p class="novita-box"><strong>✨ Novità</strong> — L’ultima pillola aggiunta: <a href="#titolo-pillola-foto-composizione">L’importanza della composizione</a>, in fondo alla pagina.</p>
+      <p class="novita-box"><strong>✨ Novità</strong> — L’ultima pillola aggiunta: <a href="#pillola-foto-composizione">L’importanza della composizione</a>: tocca il nome nell’elenco per aprirla.</p>
     </div>
+        <p>Tocca un titolo: si apre solo quella pillola, nella sua pagina.</p>
+    <nav class="chiese-indice" aria-label="Elenco delle pillole di fotografia">
+      <ul>
+          <li><a href="#pillola-foto-diaframma"><img class="chiese-miniatura" src="assets/pillola-foto-diaframma-copertina.jpg" alt="" loading="lazy"><span class="chiese-nome">Il diaframma e la profondità di campo</span><span class="chiese-luogo">Prima pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-foto-tempi"><img class="chiese-miniatura" src="assets/pillola-foto-tempi-copertina.jpg" alt="" loading="lazy"><span class="chiese-nome">I tempi di scatto: congelare o far scorrere</span><span class="chiese-luogo">Seconda pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-foto-iso"><img class="chiese-miniatura" src="assets/pillola-foto-iso-copertina.jpg" alt="" loading="lazy"><span class="chiese-nome">Gli ISO: la sensibilità e il rumore</span><span class="chiese-luogo">Terza pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-foto-reflex"><img class="chiese-miniatura" src="assets/attrezzatura-canon-eos-5d-mark-ii.jpg" alt="" loading="lazy"><span class="chiese-nome">Reflex analogiche, digitali e mirrorless</span><span class="chiese-luogo">Quarta pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-foto-bianconero"><img class="chiese-miniatura" src="assets/pillola-foto-bianconero-copertina.jpg" alt="" loading="lazy"><span class="chiese-nome">Il bianco e nero: pellicola e digitale</span><span class="chiese-luogo">Quinta pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-foto-software"><img class="chiese-miniatura" src="assets/pillola-foto-software-copertina.jpg" alt="" loading="lazy"><span class="chiese-nome">I software per le foto: catalogo, sviluppo e ritocco</span><span class="chiese-luogo">Sesta pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-foto-rugiada"><img class="chiese-miniatura" src="assets/pillola-foto-rugiada-copertina.jpg" alt="" loading="lazy"><span class="chiese-nome">L’alba e la rugiada: gli insetti fermi</span><span class="chiese-luogo">Settima pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-foto-lunga-esposizione"><img class="chiese-miniatura" src="assets/pillola-foto-lunga-esposizione-copertina.jpg" alt="" loading="lazy"><span class="chiese-nome">La lunga esposizione: l’acqua che diventa seta</span><span class="chiese-luogo">Ottava pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-foto-macro"><img class="chiese-miniatura" src="assets/pillola-foto-macro-copertina.jpg" alt="" loading="lazy"><span class="chiese-nome">Il ritratto macro: occhio, sfondo e punto di vista</span><span class="chiese-luogo">Nona pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-foto-generi"><img class="chiese-miniatura" src="assets/pillola-foto-generi-copertina.jpg" alt="" loading="lazy"><span class="chiese-nome">I generi fotografici: la lista della spesa</span><span class="chiese-luogo">Decima pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-foto-concorso-paesaggio"><img class="chiese-miniatura" src="assets/pillola-foto-concorso-copertina.jpg" alt="" loading="lazy"><span class="chiese-nome">Il paesaggio dell’anno: le foto più belle del concorso 2026</span><span class="chiese-luogo">Undicesima pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-foto-sensore"><img class="chiese-miniatura" src="assets/attrezzatura-canon-eos-5d-mark-ii.jpg" alt="" loading="lazy"><span class="chiese-nome">Sensore full frame e APS-C: cosa cambia con gli obiettivi</span><span class="chiese-luogo">Dodicesima pillola 💊</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+          <li><a href="#pillola-foto-composizione"><img class="chiese-miniatura" src="assets/pillola-foto-composizione-copertina.jpg" alt="" loading="lazy"><span class="chiese-nome">L’importanza della composizione</span><span class="chiese-luogo">Tredicesima pillola 💊 · ✨ Novità</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-pillola-foto-diaframma" hidden aria-labelledby="titolo-pillola-foto-diaframma">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-fotografia">← Torna all’elenco delle pillole di fotografia</a>
     <article class="article">
       <div class="article-body">
-        <section class="pillola" aria-labelledby="titolo-pillola-foto-diaframma">
+<section class="pillola" aria-labelledby="titolo-pillola-foto-diaframma">
         <p class="pillola-num">Prima pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-foto-diaframma">Il diaframma e la profondità di campo</h3>
         <figure class="link-cover foto-diaframma-cover">
@@ -11201,8 +11566,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-foto-diaframma-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-foto-diaframma-pannello" aria-label="Chiudi la pillola sul diaframma e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-fotografia">← Torna all’elenco delle pillole di fotografia</a></p>
+  </div>
+</main>
 
-        <section class="pillola" aria-labelledby="titolo-pillola-foto-tempi">
+<main class="recipe-page" id="pagina-pillola-foto-tempi" hidden aria-labelledby="titolo-pillola-foto-tempi">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-fotografia">← Torna all’elenco delle pillole di fotografia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-foto-tempi">
         <p class="pillola-num">Seconda pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-foto-tempi">I tempi di scatto: congelare o far scorrere</h3>
         <figure class="link-cover foto-tempi-cover">
@@ -11244,8 +11619,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-foto-tempi-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-foto-tempi-pannello" aria-label="Chiudi la pillola sui tempi di scatto e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-fotografia">← Torna all’elenco delle pillole di fotografia</a></p>
+  </div>
+</main>
 
-        <section class="pillola" aria-labelledby="titolo-pillola-foto-iso">
+<main class="recipe-page" id="pagina-pillola-foto-iso" hidden aria-labelledby="titolo-pillola-foto-iso">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-fotografia">← Torna all’elenco delle pillole di fotografia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-foto-iso">
         <p class="pillola-num">Terza pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-foto-iso">Gli ISO: la sensibilità e il rumore</h3>
         <figure class="link-cover foto-iso-cover">
@@ -11293,8 +11678,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-foto-iso-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-foto-iso-pannello" aria-label="Chiudi la pillola sugli ISO e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-fotografia">← Torna all’elenco delle pillole di fotografia</a></p>
+  </div>
+</main>
 
-        <section class="pillola" aria-labelledby="titolo-pillola-foto-reflex">
+<main class="recipe-page" id="pagina-pillola-foto-reflex" hidden aria-labelledby="titolo-pillola-foto-reflex">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-fotografia">← Torna all’elenco delle pillole di fotografia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-foto-reflex">
         <p class="pillola-num">Quarta pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-foto-reflex">Reflex analogiche, digitali e mirrorless</h3>
         <figure class="link-cover foto-reflex-cover">
@@ -11369,8 +11764,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-foto-reflex-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-foto-reflex-pannello" aria-label="Chiudi la pillola sulle reflex e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-fotografia">← Torna all’elenco delle pillole di fotografia</a></p>
+  </div>
+</main>
 
-        <section class="pillola" aria-labelledby="titolo-pillola-foto-bianconero">
+<main class="recipe-page" id="pagina-pillola-foto-bianconero" hidden aria-labelledby="titolo-pillola-foto-bianconero">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-fotografia">← Torna all’elenco delle pillole di fotografia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-foto-bianconero">
         <p class="pillola-num">Quinta pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-foto-bianconero">Il bianco e nero: pellicola e digitale</h3>
         <figure class="link-cover foto-bianconero-cover">
@@ -11421,8 +11826,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-foto-bianconero-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-foto-bianconero-pannello" aria-label="Chiudi la pillola sul bianco e nero e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-fotografia">← Torna all’elenco delle pillole di fotografia</a></p>
+  </div>
+</main>
 
-        <section class="pillola" aria-labelledby="titolo-pillola-foto-software">
+<main class="recipe-page" id="pagina-pillola-foto-software" hidden aria-labelledby="titolo-pillola-foto-software">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-fotografia">← Torna all’elenco delle pillole di fotografia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-foto-software">
         <p class="pillola-num">Sesta pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-foto-software">I software per le foto: catalogo, sviluppo e ritocco</h3>
         <figure class="link-cover foto-software-cover">
@@ -11475,8 +11890,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-foto-software-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-foto-software-pannello" aria-label="Chiudi la pillola sui software e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-fotografia">← Torna all’elenco delle pillole di fotografia</a></p>
+  </div>
+</main>
 
-        <section class="pillola" aria-labelledby="titolo-pillola-foto-rugiada">
+<main class="recipe-page" id="pagina-pillola-foto-rugiada" hidden aria-labelledby="titolo-pillola-foto-rugiada">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-fotografia">← Torna all’elenco delle pillole di fotografia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-foto-rugiada">
         <p class="pillola-num">Settima pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-foto-rugiada">L’alba e la rugiada: gli insetti fermi</h3>
         <figure class="link-cover foto-rugiada-cover">
@@ -11508,8 +11933,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-foto-rugiada-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-foto-rugiada-pannello" aria-label="Chiudi la pillola sull’alba e la rugiada e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-fotografia">← Torna all’elenco delle pillole di fotografia</a></p>
+  </div>
+</main>
 
-        <section class="pillola" aria-labelledby="titolo-pillola-foto-lunga-esposizione">
+<main class="recipe-page" id="pagina-pillola-foto-lunga-esposizione" hidden aria-labelledby="titolo-pillola-foto-lunga-esposizione">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-fotografia">← Torna all’elenco delle pillole di fotografia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-foto-lunga-esposizione">
         <p class="pillola-num">Ottava pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-foto-lunga-esposizione">La lunga esposizione: l’acqua che diventa seta</h3>
         <figure class="link-cover foto-lunga-esposizione-cover">
@@ -11552,8 +11987,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-foto-lunga-esposizione-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-foto-lunga-esposizione-pannello" aria-label="Chiudi la pillola sulla lunga esposizione e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-fotografia">← Torna all’elenco delle pillole di fotografia</a></p>
+  </div>
+</main>
 
-        <section class="pillola" aria-labelledby="titolo-pillola-foto-macro">
+<main class="recipe-page" id="pagina-pillola-foto-macro" hidden aria-labelledby="titolo-pillola-foto-macro">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-fotografia">← Torna all’elenco delle pillole di fotografia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-foto-macro">
         <p class="pillola-num">Nona pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-foto-macro">Il ritratto macro: occhio, sfondo e punto di vista</h3>
         <figure class="link-cover foto-macro-cover">
@@ -11587,8 +12032,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-foto-macro-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-foto-macro-pannello" aria-label="Chiudi la pillola sul ritratto macro e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-fotografia">← Torna all’elenco delle pillole di fotografia</a></p>
+  </div>
+</main>
 
-        <section class="pillola" aria-labelledby="titolo-pillola-foto-generi">
+<main class="recipe-page" id="pagina-pillola-foto-generi" hidden aria-labelledby="titolo-pillola-foto-generi">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-fotografia">← Torna all’elenco delle pillole di fotografia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-foto-generi">
         <p class="pillola-num">Decima pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-foto-generi">I generi fotografici: la lista della spesa</h3>
         <figure class="link-cover foto-generi-cover">
@@ -11633,8 +12088,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-foto-generi-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-foto-generi-pannello" aria-label="Chiudi la pillola sui generi fotografici e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-fotografia">← Torna all’elenco delle pillole di fotografia</a></p>
+  </div>
+</main>
 
-        <section class="pillola" aria-labelledby="titolo-pillola-foto-concorso-paesaggio">
+<main class="recipe-page" id="pagina-pillola-foto-concorso-paesaggio" hidden aria-labelledby="titolo-pillola-foto-concorso-paesaggio">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-fotografia">← Torna all’elenco delle pillole di fotografia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-foto-concorso-paesaggio">
         <p class="pillola-num">Undicesima pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-foto-concorso-paesaggio">Il paesaggio dell’anno: le foto più belle del concorso 2026</h3>
         <figure class="link-cover">
@@ -11664,8 +12129,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-foto-concorso-paesaggio-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-foto-concorso-paesaggio-pannello" aria-label="Chiudi la pillola sul concorso di paesaggio e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-fotografia">← Torna all’elenco delle pillole di fotografia</a></p>
+  </div>
+</main>
 
-        <section class="pillola" aria-labelledby="titolo-pillola-foto-sensore">
+<main class="recipe-page" id="pagina-pillola-foto-sensore" hidden aria-labelledby="titolo-pillola-foto-sensore">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-fotografia">← Torna all’elenco delle pillole di fotografia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-foto-sensore">
         <p class="pillola-num">Dodicesima pillola 💊</p>
         <h3 class="pillola-title" id="titolo-pillola-foto-sensore">Sensore full frame e APS-C: cosa cambia con gli obiettivi</h3>
         <figure class="link-cover">
@@ -11720,8 +12195,18 @@
         <p class="pillola-close-row"><button type="button" class="pillola-btn" id="pillola-foto-sensore-chiudi" data-pillola-action="close" aria-expanded="false" aria-controls="pillola-foto-sensore-pannello" aria-label="Chiudi la pillola sul sensore e torna alla sua copertina">Chiudi la pillola</button></p>
         </div>
         </section>
+      </div>
+    </article>
+    <p><a class="back-link" href="#pillole-fotografia">← Torna all’elenco delle pillole di fotografia</a></p>
+  </div>
+</main>
 
-        <section class="pillola" aria-labelledby="titolo-pillola-foto-composizione">
+<main class="recipe-page" id="pagina-pillola-foto-composizione" hidden aria-labelledby="titolo-pillola-foto-composizione">
+  <div class="wrap">
+    <a class="back-link" href="#pillole-fotografia">← Torna all’elenco delle pillole di fotografia</a>
+    <article class="article">
+      <div class="article-body">
+<section class="pillola" aria-labelledby="titolo-pillola-foto-composizione">
         <p class="pillola-num">Tredicesima pillola 💊 · ✨ Novità</p>
         <h3 class="pillola-title" id="titolo-pillola-foto-composizione">L’importanza della composizione</h3>
         <figure class="link-cover">
@@ -11771,6 +12256,7 @@
         </section>
       </div>
     </article>
+    <p><a class="back-link" href="#pillole-fotografia">← Torna all’elenco delle pillole di fotografia</a></p>
   </div>
 </main>
 
@@ -13024,6 +13510,86 @@
     '#diario-alberto-sordi': document.getElementById('pagina-diario-alberto-sordi'),
     '#diario-musica-li-conosci': document.getElementById('pagina-diario-musica-li-conosci'),
     '#diario-serie-tv': document.getElementById('pagina-diario-serie-tv'),
+    '#fotografie': document.getElementById('pagina-fotografie'),
+    '#liquid-art': document.getElementById('pagina-liquid-art'),
+    '#orchidee': document.getElementById('pagina-orchidee'),
+    '#bruchi': document.getElementById('pagina-bruchi'),
+    '#altri-insetti': document.getElementById('pagina-altri-insetti'),
+    '#astratti-e-sogni': document.getElementById('pagina-astratti-e-sogni'),
+    '#farfalle-e-falene': document.getElementById('pagina-farfalle-e-falene'),
+    '#lucca-comics': document.getElementById('pagina-lucca-comics'),
+    '#cava-filettole': document.getElementById('pagina-cava-filettole'),
+    '#foto-stenopeica': document.getElementById('pagina-foto-stenopeica'),
+    '#ricette': document.getElementById('pagina-ricette'),
+    '#diario': document.getElementById('pagina-diario'),
+    '#pillola-nancy': document.getElementById('pagina-pillola-nancy'),
+    '#titolo-pillola-nancy': document.getElementById('pagina-pillola-nancy'),
+    '#pillola-voyager': document.getElementById('pagina-pillola-voyager'),
+    '#titolo-pillola-voyager': document.getElementById('pagina-pillola-voyager'),
+    '#pillola-andromeda': document.getElementById('pagina-pillola-andromeda'),
+    '#titolo-pillola-andromeda': document.getElementById('pagina-pillola-andromeda'),
+    '#pillola-luna': document.getElementById('pagina-pillola-luna'),
+    '#titolo-pillola-luna': document.getElementById('pagina-pillola-luna'),
+    '#pillola-telescopi': document.getElementById('pagina-pillola-telescopi'),
+    '#titolo-pillola-telescopi': document.getElementById('pagina-pillola-telescopi'),
+    '#pillola-materia-oscura': document.getElementById('pagina-pillola-materia-oscura'),
+    '#titolo-pillola-materia-oscura': document.getElementById('pagina-pillola-materia-oscura'),
+    '#pillola-carena': document.getElementById('pagina-pillola-carena'),
+    '#titolo-pillola-carena': document.getElementById('pagina-pillola-carena'),
+    '#pillola-nane': document.getElementById('pagina-pillola-nane'),
+    '#titolo-pillola-nane': document.getElementById('pagina-pillola-nane'),
+    '#pillola-buchi-neri': document.getElementById('pagina-pillola-buchi-neri'),
+    '#titolo-pillola-buchi-neri': document.getElementById('pagina-pillola-buchi-neri'),
+    '#pillola-anno-luce': document.getElementById('pagina-pillola-anno-luce'),
+    '#titolo-pillola-anno-luce': document.getElementById('pagina-pillola-anno-luce'),
+    '#pillola-solargrafia': document.getElementById('pagina-pillola-solargrafia'),
+    '#titolo-pillola-solargrafia': document.getElementById('pagina-pillola-solargrafia'),
+    '#pillola-superluna': document.getElementById('pagina-pillola-superluna'),
+    '#titolo-pillola-superluna': document.getElementById('pagina-pillola-superluna'),
+    '#pillola-gaia': document.getElementById('pagina-pillola-gaia'),
+    '#titolo-pillola-gaia': document.getElementById('pagina-pillola-gaia'),
+    '#pillola-hubble-compleanno': document.getElementById('pagina-pillola-hubble-compleanno'),
+    '#titolo-pillola-hubble-compleanno': document.getElementById('pagina-pillola-hubble-compleanno'),
+    '#pillola-matusalemme': document.getElementById('pagina-pillola-matusalemme'),
+    '#titolo-pillola-matusalemme': document.getElementById('pagina-pillola-matusalemme'),
+    '#pillola-scontro-andromeda': document.getElementById('pagina-pillola-scontro-andromeda'),
+    '#titolo-pillola-scontro-andromeda': document.getElementById('pagina-pillola-scontro-andromeda'),
+    '#pillola-stella-polare': document.getElementById('pagina-pillola-stella-polare'),
+    '#titolo-pillola-stella-polare': document.getElementById('pagina-pillola-stella-polare'),
+    '#pillola-eventi-2027': document.getElementById('pagina-pillola-eventi-2027'),
+    '#titolo-pillola-eventi-2027': document.getElementById('pagina-pillola-eventi-2027'),
+    '#pillola-anno-oro-spazio': document.getElementById('pagina-pillola-anno-oro-spazio'),
+    '#titolo-pillola-anno-oro-spazio': document.getElementById('pagina-pillola-anno-oro-spazio'),
+    '#pillola-buco-nero-bianco': document.getElementById('pagina-pillola-buco-nero-bianco'),
+    '#titolo-pillola-buco-nero-bianco': document.getElementById('pagina-pillola-buco-nero-bianco'),
+    '#pillola-sole-bianco': document.getElementById('pagina-pillola-sole-bianco'),
+    '#titolo-pillola-sole-bianco': document.getElementById('pagina-pillola-sole-bianco'),
+    '#pillola-foto-diaframma': document.getElementById('pagina-pillola-foto-diaframma'),
+    '#titolo-pillola-foto-diaframma': document.getElementById('pagina-pillola-foto-diaframma'),
+    '#pillola-foto-tempi': document.getElementById('pagina-pillola-foto-tempi'),
+    '#titolo-pillola-foto-tempi': document.getElementById('pagina-pillola-foto-tempi'),
+    '#pillola-foto-iso': document.getElementById('pagina-pillola-foto-iso'),
+    '#titolo-pillola-foto-iso': document.getElementById('pagina-pillola-foto-iso'),
+    '#pillola-foto-reflex': document.getElementById('pagina-pillola-foto-reflex'),
+    '#titolo-pillola-foto-reflex': document.getElementById('pagina-pillola-foto-reflex'),
+    '#pillola-foto-bianconero': document.getElementById('pagina-pillola-foto-bianconero'),
+    '#titolo-pillola-foto-bianconero': document.getElementById('pagina-pillola-foto-bianconero'),
+    '#pillola-foto-software': document.getElementById('pagina-pillola-foto-software'),
+    '#titolo-pillola-foto-software': document.getElementById('pagina-pillola-foto-software'),
+    '#pillola-foto-rugiada': document.getElementById('pagina-pillola-foto-rugiada'),
+    '#titolo-pillola-foto-rugiada': document.getElementById('pagina-pillola-foto-rugiada'),
+    '#pillola-foto-lunga-esposizione': document.getElementById('pagina-pillola-foto-lunga-esposizione'),
+    '#titolo-pillola-foto-lunga-esposizione': document.getElementById('pagina-pillola-foto-lunga-esposizione'),
+    '#pillola-foto-macro': document.getElementById('pagina-pillola-foto-macro'),
+    '#titolo-pillola-foto-macro': document.getElementById('pagina-pillola-foto-macro'),
+    '#pillola-foto-generi': document.getElementById('pagina-pillola-foto-generi'),
+    '#titolo-pillola-foto-generi': document.getElementById('pagina-pillola-foto-generi'),
+    '#pillola-foto-concorso-paesaggio': document.getElementById('pagina-pillola-foto-concorso-paesaggio'),
+    '#titolo-pillola-foto-concorso-paesaggio': document.getElementById('pagina-pillola-foto-concorso-paesaggio'),
+    '#pillola-foto-sensore': document.getElementById('pagina-pillola-foto-sensore'),
+    '#titolo-pillola-foto-sensore': document.getElementById('pagina-pillola-foto-sensore'),
+    '#pillola-foto-composizione': document.getElementById('pagina-pillola-foto-composizione'),
+    '#titolo-pillola-foto-composizione': document.getElementById('pagina-pillola-foto-composizione'),
     '#pillole-astronomia': document.getElementById('pagina-pillole-astronomia'),
     '#pillole-fotografia': document.getElementById('pagina-pillole-fotografia'),
     '#genere-paesaggi': document.getElementById('pagina-genere-paesaggi'),
@@ -13065,7 +13631,7 @@
     // La lista dei generi: si rientra nelle Pillole di fotografia
     // con la decima pillola già aperta sulla lista della spesa
     var generiLista = window.location.hash === '#generi-fotografici';
-    if (generiLista) page = recipePages['#pillole-fotografia'];
+    if (generiLista) page = recipePages['#pillola-foto-generi'];
     Object.keys(recipePages).forEach(function(k){ recipePages[k].hidden = recipePages[k] !== page; });
     homeView.hidden = !!page;
     if (page && linkSection) {
@@ -13079,6 +13645,8 @@
       // fotografia), sono tutte richiuse: si vedono solo le
       // copertine e i tasti per aprirle
       if (page === recipePages['#pillole-astronomia'] || page === recipePages['#pillole-fotografia']) chiudiTutteLePillole();
+      // Una pillola nella sua pagina si apre già da sola
+      if (page.id.indexOf('pagina-pillola-') === 0) setPillola(page.querySelector('.pillola-panel'), true);
       if (generiLista) {
         setPillola(document.getElementById('pillola-foto-generi-pannello'), true);
         var titoloGeneri = document.getElementById('titolo-pillola-foto-generi');

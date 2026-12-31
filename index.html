@@ -659,6 +659,18 @@
   /* Cartine Brasile: cornice stretta, come chiesto da Simone il 31 dicembre 2026 */
   .chiesa-facciata.cartina-compatta{width:min(30rem,84%);margin-inline:auto;margin-bottom:20px}
   .chiesa-facciata.cartina-compatta figcaption{padding:10px 14px 12px}
+  /* Brasile: tutte le cornici compatte e senza vuoto sopra/sotto
+     (Simone, 31 dicembre 2026: «Le cornici sono sempre grandi») */
+  #pagina-brasile-luca-bianucci .chiesa-facciata,
+  #pagina-brasile-luca-natale .chiesa-facciata{
+    width:min(30rem,100%);margin-inline:auto;margin-bottom:20px;
+  }
+  #pagina-brasile-luca-bianucci .chiesa-facciata img,
+  #pagina-brasile-luca-natale .chiesa-facciata img{
+    width:100%;height:auto;aspect-ratio:auto;object-fit:contain;
+  }
+  #pagina-brasile-luca-bianucci .chiesa-facciata figcaption,
+  #pagina-brasile-luca-natale .chiesa-facciata figcaption{padding:10px 14px 12px}
   .chiese-scheda .article-body{font-size:1.13rem;line-height:1.72}
   .chiese-scheda .article-body p{margin-bottom:18px}
   .chiese-scheda .article-body h4.storia{font-size:2rem;margin-top:32px}

@@ -859,6 +859,14 @@
   .contatto-email a{color:var(--accent);font-weight:800}
   footer a{color:var(--accent);font-weight:700}
   .novita-box{background:#fff3cd;border:2px solid #d4a017;border-radius:12px;padding:12px 16px}
+
+  /* Frasi che mi piacciono: la frase su una pergamena */
+  .pergamena{position:relative;margin:28px auto;max-width:680px;padding:clamp(34px,7vw,58px) clamp(26px,7vw,56px);color:#3d2b18;background:radial-gradient(ellipse at 30% 20%,#fbf0d2 0%,#f3e2b8 55%,#e6c98f 100%);border-radius:6px 22px 8px 26px/26px 8px 22px 6px;box-shadow:inset 0 0 45px rgba(146,102,45,.45),inset 0 0 8px rgba(146,102,45,.35),0 14px 34px rgba(30,20,8,.28);font-family:"Cormorant Garamond",Georgia,serif}
+  .pergamena::before,.pergamena::after{content:"";position:absolute;left:14px;right:14px;height:14px;border-radius:50%;background:linear-gradient(180deg,#c99a5b,#8a5f2e);box-shadow:0 2px 6px rgba(60,38,12,.45)}
+  .pergamena::before{top:-7px}
+  .pergamena::after{bottom:-7px}
+  .pergamena p{margin:0;font-size:clamp(1.35rem,4.6vw,1.8rem);line-height:1.45;font-style:italic}
+  .pergamena cite{display:block;margin-top:22px;text-align:right;font-style:normal;font-size:1.05rem;font-weight:700;letter-spacing:.04em;color:#6b4423}
 </style>
 </head>
 <body>
@@ -14059,7 +14067,10 @@
     <nav class="chiese-indice" aria-label="Elenco delle frasi">
       <h3>Le frasi</h3>
       <ul>
+        <li><a href="#frase-laozi-preferita"><img class="chiese-miniatura" src="assets/laozi-muqi-copertina.jpg" alt="" width="335" height="580" loading="lazy"><span class="chiese-nome">«Un viaggio di mille miglia inizia dal primo passo» ★ la mia preferita</span><span class="chiese-luogo">Laozi · la frase che dà il nome a questo blog</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
         <li><a href="#frase-chaplin"><img class="chiese-miniatura" src="assets/frasi-chaplin-copertina.jpg" alt="" width="500" height="676" loading="lazy"><span class="chiese-nome">«È un dono incontrare qualcuno…»</span><span class="chiese-luogo">Attribuita a Charlie Chaplin · vivi come ti dice il cuore</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+        <li><a href="#frase-giordano-anno-nuovo"><img class="chiese-miniatura" src="assets/frasi-pergamena.svg" alt="" width="400" height="300" loading="lazy"><span class="chiese-nome">«La vita cambia nei dettagli silenziosi…»</span><span class="chiese-luogo">Paolo Giordano · frase del giorno, 1 gennaio 2027</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
+        <li><a href="#frase-leggenda-giapponese"><img class="chiese-miniatura" src="assets/frasi-pergamena.svg" alt="" width="400" height="300" loading="lazy"><span class="chiese-nome">«Abbi fiducia nelle deviazioni del percorso»</span><span class="chiese-luogo">Leggenda giapponese · quando le cose non vanno come volevi</span><span class="chiese-freccia" aria-hidden="true">→</span></a></li>
       </ul>
     </nav>
   </div>
@@ -14080,7 +14091,7 @@
         </figure>
         <p class="credit">In copertina: Charlie Chaplin e Jackie Coogan in <em>Il monello</em> (<em>The Kid</em>), foto pubblicitaria del 1921, fotografo sconosciuto. Immagine di pubblico dominio, via <a href="https://commons.wikimedia.org/wiki/File:Chaplin_The_Kid_edit.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.</p>
 
-        <blockquote class="quote">
+        <blockquote class="pergamena">
           <p>«È un dono incontrare qualcuno a cui tu piaccia così come sei. Nel complesso ti giudicheranno sempre. Quindi vivi e fai quello che ti dice il cuore. La vita è come un’opera di teatro che non ha prove iniziali: canta, balla, ridi e piangi prima che cali il sipario e l’opera finisca senza applausi.»</p>
           <cite>— Attribuita a Charlie Chaplin</cite>
         </blockquote>
@@ -14099,6 +14110,63 @@
         <p class="credit">Fonte della frase: <a href="https://www.facebook.com/share/r/1BsBvSenFt/" target="_blank" rel="noopener">reel di Davide Sodano su Facebook, 30 dicembre 2026</a> · <a href="https://it.wikiquote.org/wiki/Charlie_Chaplin" target="_blank" rel="noopener">Wikiquote, «Charlie Chaplin»</a></p>
       </div>
     </article>
+  </div>
+</main>
+
+
+<main class="recipe-page" id="pagina-frase-giordano-anno-nuovo" hidden aria-labelledby="titolo-frase-giordano-anno-nuovo">
+  <div class="wrap">
+    <a class="back-link" href="#frasi-che-mi-piacciono">← Torna a Frasi che mi piacciono</a>
+    <div class="recipe-page-head">
+      <p class="date">Frasi che mi piacciono · 1 gennaio 2027</p>
+      <h2 id="titolo-frase-giordano-anno-nuovo" tabindex="-1">«La vita cambia nei dettagli silenziosi…»</h2>
+      <p>La frase del giorno di <strong>Paolo Giordano</strong> per il primo giorno del 2027.</p>
+    </div>
+    <article class="article"><div class="article-body">
+      <blockquote class="pergamena">
+        <p>«Tendiamo a pensare che il cambio di un anno debba portare con sé grandi rivoluzioni, ma la verità è che la vita cambia nei dettagli silenziosi di ogni giorno. Auguro a tutti un anno fatto di passi piccoli ma decisi, di domande giuste e della lucidità necessaria per riconoscere ciò che conta davvero.»</p>
+        <cite>— Paolo Giordano</cite>
+      </blockquote>
+      <p class="credit">Fonte: <a href="https://www.facebook.com/share/p/1AEknXW3qR/" target="_blank" rel="noopener">post su Facebook, frase del giorno 1 gennaio 2027</a></p>
+    </div></article>
+  </div>
+</main>
+
+<main class="recipe-page" id="pagina-frase-leggenda-giapponese" hidden aria-labelledby="titolo-frase-leggenda-giapponese">
+  <div class="wrap">
+    <a class="back-link" href="#frasi-che-mi-piacciono">← Torna a Frasi che mi piacciono</a>
+    <div class="recipe-page-head">
+      <p class="date">Frasi che mi piacciono · 1 gennaio 2027</p>
+      <h2 id="titolo-frase-leggenda-giapponese" tabindex="-1">«Abbi fiducia nelle deviazioni del percorso»</h2>
+      <p>Una <strong>leggenda giapponese</strong> sulle cose che non vanno come volevamo.</p>
+    </div>
+    <article class="article"><div class="article-body">
+      <blockquote class="pergamena">
+        <p>«Se hai perso l’autobus forse hai evitato un incidente. Se sei stato rifiutato forse sei stato allontanato dal posto sbagliato. Se qualcuno se n’è andato dalla tua vita forse ha semplicemente lasciato spazio a chi deve ancora arrivare. A volte la vita ti protegge in modi che all’inizio sembrano solo sfortuna. Per questo non giudicare troppo in fretta ciò che non è andato come volevi. Abbi fiducia nelle deviazioni del percorso. Perché spesso proprio quelle a portarti dove eri destinato ad arrivare.»</p>
+        <cite>— Leggenda giapponese</cite>
+      </blockquote>
+      <p class="credit">Fonte: <a href="https://www.facebook.com/share/p/1Cze3BRSEK/" target="_blank" rel="noopener">post su Facebook</a></p>
+    </div></article>
+  </div>
+</main>
+
+
+<main class="recipe-page" id="pagina-frase-laozi-preferita" hidden aria-labelledby="titolo-frase-laozi-preferita">
+  <div class="wrap">
+    <a class="back-link" href="#frasi-che-mi-piacciono">← Torna a Frasi che mi piacciono</a>
+    <div class="recipe-page-head">
+      <p class="date">Frasi che mi piacciono · ★ la mia preferita</p>
+      <h2 id="titolo-frase-laozi-preferita" tabindex="-1">«Un viaggio di mille miglia inizia dal primo passo»</h2>
+      <p>La mia frase preferita, quella che dà il nome a questo blog.</p>
+    </div>
+    <article class="article"><div class="article-body">
+      <blockquote class="pergamena">
+        <p>«Un viaggio di mille miglia inizia dal primo passo.»</p>
+        <cite>— Laozi</cite>
+      </blockquote>
+      <p>Le cose grandi nascono piccole: si comincia da dove si è, un passo alla volta. La storia di questa frase, di Laozi e del taoismo sta nella sua pagina:</p>
+      <p><a class="btn btn-solid" href="#diario-laozi-primo-passo">Apri la pagina di Laozi →</a></p>
+    </div></article>
   </div>
 </main>
 
@@ -14581,6 +14649,12 @@
     '#brasile-luca-palafitte': document.getElementById('pagina-brasile-luca-palafitte'),
     '#frasi-che-mi-piacciono': document.getElementById('pagina-frasi-che-mi-piacciono'),
     '#frase-chaplin': document.getElementById('pagina-frase-chaplin'),
+    '#frase-laozi-preferita': document.getElementById('pagina-frase-laozi-preferita'),
+    '#titolo-frase-laozi-preferita': document.getElementById('pagina-frase-laozi-preferita'),
+    '#frase-giordano-anno-nuovo': document.getElementById('pagina-frase-giordano-anno-nuovo'),
+    '#titolo-frase-giordano-anno-nuovo': document.getElementById('pagina-frase-giordano-anno-nuovo'),
+    '#frase-leggenda-giapponese': document.getElementById('pagina-frase-leggenda-giapponese'),
+    '#titolo-frase-leggenda-giapponese': document.getElementById('pagina-frase-leggenda-giapponese'),
     '#titolo-frase-chaplin': document.getElementById('pagina-frase-chaplin'),
     '#titolo-brasile-luca-palafitte': document.getElementById('pagina-brasile-luca-palafitte')
   };
